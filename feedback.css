@@ -1,0 +1,51 @@
+/* ================= ОТЗЫВЫ / FEEDBACK ================= */
+.feedback-section{position:relative;isolation:isolate;overflow:hidden;padding:112px 5% 105px;background:linear-gradient(180deg,#faf7f2 0%,#f4eae5 100%);color:#3b3a2c}
+.feedback-wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto}
+.feedback-decor{position:absolute;z-index:-1;border-radius:50%;filter:blur(75px);pointer-events:none;opacity:.65}
+.feedback-decor-one{width:390px;height:390px;left:-120px;top:120px;background:#e9c4c1}
+.feedback-decor-two{width:440px;height:440px;right:-150px;bottom:-120px;background:#d7dfc9}
+.feedback-heading{text-align:center;max-width:680px;margin:0 auto 48px}
+.feedback-kicker{display:inline-block;margin-bottom:16px;color:#904d49;font:500 11px/1.5 'Montserrat',sans-serif;letter-spacing:.28em}
+.feedback-heading h2{margin:0 0 16px;color:#5D593C;font:600 clamp(38px,5vw,60px)/.98 'Cormorant Garamond',serif}
+.feedback-heading h2 em{color:#904d49;font-weight:500}
+.feedback-heading>p{max-width:590px;margin:0 auto;color:#777565;font:400 14px/1.9 'Montserrat',sans-serif}
+.feedback-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:26px;align-items:stretch}
+.feedback-note{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:42px 36px;border-radius:28px;background:linear-gradient(145deg,rgba(93,89,60,.94),rgba(60,55,43,.96));color:#faf7f2;box-shadow:0 26px 55px -30px rgba(60,47,47,.55);overflow:hidden}
+.feedback-note:after{content:'✿';position:absolute;right:-18px;bottom:-72px;color:rgba(255,255,255,.07);font:230px/1 'Cormorant Garamond',serif;transform:rotate(-18deg)}
+.feedback-flower{display:block;margin-bottom:24px;color:#e7b8b5;font-size:35px}
+.feedback-note-title{position:relative;z-index:1;margin:0 0 12px;font:600 32px/1.1 'Cormorant Garamond',serif;color:#fff}
+.feedback-note>p:not(.feedback-note-title){position:relative;z-index:1;max-width:300px;margin:0;color:rgba(250,247,242,.76);font:300 13px/1.9 'Montserrat',sans-serif}
+.feedback-note-bottom{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:48px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);color:#e7c9bd;font:400 11px 'Montserrat',sans-serif;letter-spacing:.08em}
+.feedback-note-bottom span:first-child{font:italic 24px 'Cormorant Garamond',serif;color:#e7b8b5}
+.feedback-form{padding:36px 38px 30px;border:1px solid rgba(255,255,255,.88);border-radius:28px;background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 28px 60px -38px rgba(93,89,60,.4)}
+.feedback-form-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:27px;padding-bottom:15px;border-bottom:1px solid rgba(144,77,73,.16);color:#904d49;font:500 9px 'Montserrat',sans-serif;letter-spacing:.17em}
+.feedback-form-top span:last-child{color:#999583}
+.feedback-fields-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feedback-field{display:block;margin-bottom:19px}
+.feedback-field>span,.feedback-rating legend{display:block;margin-bottom:9px;color:#5D593C;font:500 12px 'Montserrat',sans-serif}
+.feedback-field i,.feedback-rating i{color:#a85d58;font-style:normal}
+.feedback-field input,.feedback-field select,.feedback-field textarea{display:block;width:100%;min-height:46px;padding:12px 14px;border:1px solid rgba(120,134,106,.25);border-radius:12px;outline:none;background:rgba(255,255,255,.72);color:#3b3a2c;font:400 12px/1.5 'Montserrat',sans-serif;transition:border-color .2s,box-shadow .2s}
+.feedback-field textarea{min-height:112px;resize:vertical}
+.feedback-field input::placeholder,.feedback-field textarea::placeholder{color:#aaa696}
+.feedback-field input:focus,.feedback-field select:focus,.feedback-field textarea:focus{border-color:#b87975;box-shadow:0 0 0 3px rgba(210,158,158,.17)}
+.feedback-rating{margin:0 0 18px;padding:0;border:0}
+.feedback-rating legend{margin-bottom:7px}
+.rating-options{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px}
+.rating-options input{position:absolute;width:1px;height:1px;opacity:0}
+.rating-options label{cursor:pointer;color:#d8d0c7;font-size:28px;line-height:1;transition:color .18s,transform .18s}
+.rating-options label:hover,.rating-options label:hover~label,.rating-options input:checked~label{color:#c58b68}
+.rating-options label:hover{transform:translateY(-2px)}
+.rating-options input:focus-visible+label{outline:2px solid #904d49;outline-offset:3px;border-radius:4px}
+.rating-hint{display:block;margin-top:6px;color:#999583;font:400 10px 'Montserrat',sans-serif}
+.feedback-consent{display:flex;align-items:flex-start;gap:9px;margin:2px 0 20px;color:#817f70;font:400 10px/1.6 'Montserrat',sans-serif}
+.feedback-consent input{width:15px;height:15px;margin:1px 0 0;accent-color:#904d49;flex:0 0 auto}
+.feedback-submit-row{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.feedback-submit{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#a85d58,#824743);color:#fff;cursor:pointer;font:500 11px 'Montserrat',sans-serif;letter-spacing:.05em;box-shadow:0 12px 24px -12px rgba(130,71,67,.7);transition:transform .25s,box-shadow .25s}
+.feedback-submit:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(130,71,67,.75)}
+.feedback-submit span{font-size:17px}
+.feedback-privacy{color:#999583;font:400 9px/1.6 'Montserrat',sans-serif}
+.feedback-status{min-height:18px;margin:12px 0 0;color:#59694d;font:500 11px/1.5 'Montserrat',sans-serif}
+.feedback-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.feedback-footnote{margin:30px 0 0;text-align:center;color:#8a8878;font:italic 16px 'Cormorant Garamond',serif}
+@media(max-width:820px){.feedback-layout{grid-template-columns:1fr}.feedback-note{min-height:230px;padding:30px}.feedback-note-bottom{margin-top:28px}.feedback-note>p:not(.feedback-note-title){max-width:520px}}
+@media(max-width:560px){.feedback-section{padding:78px 5% 72px}.feedback-heading{margin-bottom:32px}.feedback-form{padding:25px 20px 22px;border-radius:22px}.feedback-fields-two{grid-template-columns:1fr;gap:0}.feedback-note{padding:28px 25px;border-radius:22px}.feedback-form-top{font-size:8px}.feedback-submit-row{align-items:flex-start;flex-direction:column;gap:10px}.feedback-footnote{font-size:14px}}

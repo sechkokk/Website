@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+<script src="transition.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GARDEN WONDERS — Ботаническая студия флористики</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ: меню + бургер для мобильных ===== -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="nav-logo" aria-label="Garden Wonders — на главную">Garden Wonders</a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Главное меню">
+      <a href="#home" class="nav-link">Главная</a>
+      <a href="#achievements" class="nav-link">О студии</a>
+      <a href="#flowers" class="nav-link">Каталог</a>
+      <a href="#special" class="nav-link">Особые моменты</a>
+      <a href="school.html" class="nav-link">Школа</a>
+      <a href="#feedback" class="nav-link">Отзывы</a>
+      <a href="#contact" class="nav-link">Контакты</a>
+      <a href="jar.html" class="nav-link nav-cta">Акция ✨</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <section class="hero-section" id="home">
+    <!-- ФОН -->
+    <img src="img1.png" alt="Пруд с кувшинками" class="hero-bg">
+    <div class="hero-overlay"></div>
+
+    <!-- Опущенный ниже заголовок с декоративными веточками по бокам -->
+    <div class="brand-banner">
+      <div class="ornament left">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <!-- Ботанический завиток -->
+        <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12C16 12 22 4 36 4C46 4 50 12 58 12C50 12 46 20 36 20C22 20 16 12 2 12Z" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M36 4C39 8 39 16 36 20" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="52" cy="12" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="brand-logo">Garden Wonders</div>
+
+      <div class="ornament right">
+        <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58 12C44 12 38 4 24 4C14 4 10 12 2 12C10 12 14 20 24 20C38 20 44 12 58 12Z" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M24 4C21 8 21 16 24 20" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="8" cy="12" r="2" fill="currentColor"/>
+        </svg>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
+      </div>
+    </div>
+
+    <!-- Центральная журнальная композиция -->
+    <main class="hero-main">
+      
+      <!-- Левая колонка -->
+      <div class="hero-text-block">
+        <span class="editorial-label">BOTANICAL ATELIER • АВТОРСКАЯ ФЛОРИСТИКА</span>
+        
+        <h1 class="hero-title">
+          Живая поэзия <br>
+          <em>в каждом лепестке</em>
+        </h1>
+        
+        <p class="hero-subtitle">
+          Создаем сложные фактурные букеты из редких садовых цветов, вдохновленные дикой природой и тихой красотой старых оранжерей.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#flowers" class="btn-primary" data-scroll="#flowers" data-pulse="#flowers .glass-card" data-toast="Выберите категорию — и откроется каталог ✿">Заказать букет</a>
+          <a href="#special" class="btn-outline" data-scroll="#special" data-pulse="#special .glass-card" data-toast="Композиции для особенных моментов ✿">Сезонная коллекция</a>
+        </div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="editorial-card">
+        <div class="card-top-meta">
+          
+        </div>
+
+        <div class="card-photo-wrapper">
+          <img src="img5.jpg" alt="Вдохновение природы">
+        </div>
+
+        <div class="card-palette">
+          <span class="swatch" style="background-color: #5D593C;" title="Muted Olive Moss"></span>
+          <span class="swatch" style="background-color: #D29E9E;" title="Dusty Rose Blush"></span>
+          <span class="swatch" style="background-color: #904d49;" title="Faded Rosewood"></span>
+          <span class="swatch" style="background-color: #aa9d48;" title="Linden Glow"></span>
+          <span class="swatch" style="background-color: #A9BCC1;" title="Misty Pond Blue"></span>
+        </div>
+
+        <p class="card-caption">
+          «Мы собираем не просто цветы, а настроение тихого утра у лесного пруда».
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Нижняя панель -->
+    <footer class="hero-footer">
+      <a href="#achievements" class="scroll-indicator" data-scroll="#achievements">Листать ниже ↓</a>
+    </footer>
+  </section>
+
+
+
+
+  <!-- ВТОРАЯ СЕКЦИЯ: Мои достижения (Скругленные блоки + Фото) -->
+  <section id="achievements" class="achievements-section">
+    <div class="achievements-container">
+      
+      <div class="section-header">
+        <h2 class="section-title">Мои достижения</h2>
+        <p class="section-subtitle">Путь создания эстетики, признанной экспертами и нашими прекрасными клиентами.</p>
+      </div>
+
+      <!-- Flexbox-сетка с нестандартными блоками -->
+      <div class="achievements-grid">
+        
+        <!-- Карточка 1: Фотография слева, текст справа -->
+        <div class="achievement-card card-photo-left">
+          <div class="card-photo-wrap">
+            <!-- ЗАМЕНИ НА СВОЮ ЭСТЕТИЧНУЮ ФОТО -->
+            <img src="photo_1.jpg" alt="Флорист за работой">
+          </div>
+          <div class="card-text-content">
+            <div class="card-number">01</div>
+            <h3 class="achievement-title">Авторские показы</h3>
+            <p class="achievement-desc">Участие в престижных botanical-выставках. Создание атмосферы.</p>
+          </div>
+        </div>
+
+        <!-- Карточка 2: Обычный блок -->
+        <div class="achievement-card card-standard">
+          <div class="card-number">02</div>
+          <h3 class="achievement-title">1200+ композиций</h3>
+          <p class="achievement-desc">Уникальные букеты из редких сортов садовых роз и зелени.</p>
+        </div>
+
+         <!-- Карточка 3: Школа флористики -->
+        <div class="achievement-card card-standard card-with-flower">
+
+  <img src="waterlily.png" alt="" class="card-waterlily">
+
+  <div class="card-number">03</div>
+
+  <h3 class="achievement-title">Школа флористики</h3>
+
+  <p class="achievement-desc">
+    Авторский курс по природной сборке букетов.
+  </p>
+
+  <a href="./school.html" class="school-button">
+  Узнать о курсах →
+</a>
+
+</div>
+
+
+        <!-- Карточка 4: Фотография справа, текст слева -->
+        <div class="achievement-card card-photo-right">
+          <div class="card-text-content">
+            <div class="card-number">04</div>
+            <h3 class="achievement-title">Эко-стандарты</h3>
+            <p class="achievement-desc">Отказ от пластика в пользу биоразлагаемых материалов и крафта.</p>
+          </div>
+          <div class="card-photo-wrap">
+            <!-- ЗАМЕНИ НА СВОЮ ЭСТЕТИЧНУЮ ФОТО (например, упаковка) -->
+            <img src="img7.jpg" alt="Эко-упаковка">
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+<!-- ================= СЕКЦИЯ 3: НАШИ КОМПОЗИЦИИ ================= -->
+<section class="flowers-section" id="flowers">
+    <div class="section-floral-3d-bg">
+        <div class="floral-pattern-layer" id="section3-floral-layer"></div>
+    </div>
+    <div class="flowers-container">
+        <div class="section-header">
+            <h2 class="section-title">Наши композиции</h2>
+            <p class="section-subtitle">Цветы, созданные с любовью к каждой детали.</p>
+        </div>
+        <div class="glass-grid">
+            <a href="catalog.html?cat=mix" class="glass-card">
+                <div class="glass-img"><img src="img 31.jpg" alt="Сборный букет" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">01</span>
+                    <h3>Сборные букеты</h3>
+                    <p>Необычные сочетания цветов, оттенков и фактур в одной композиции.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+            <a href="catalog.html?cat=ready" class="glass-card">
+                <div class="glass-img"><img src="img 32.jpg" alt="Готовый букет" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">02</span>
+                    <h3>Готовые букеты</h3>
+                    <p>Продуманные композиции, которые можно выбрать и подарить близким.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+            <a href="catalog.html?cat=baskets" class="glass-card">
+                <div class="glass-img"><img src="img 33.jpg" alt="Цветочная корзина" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">03</span>
+                    <h3>Цветочные корзины</h3>
+                    <p>Элегантные цветочные композиции в декоративных корзинах.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    const sec3 = document.getElementById('flowers');
+    const sec3Flowers = document.getElementById('section3-floral-layer');
+    if (sec3 && sec3Flowers) {
+        sec3.addEventListener('mousemove', (e) => {
+            const rect = sec3.getBoundingClientRect();
+            const moveX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+            const moveY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+            sec3Flowers.style.transform = `translate(${moveX * 14}px, ${moveY * 14}px)`;
+        });
+    }
+</script>
+
+<!-- ================= СЕКЦИЯ 4: ОСОБЕННЫЕ МОМЕНТЫ ================= -->
+<section class="flowers-section glass-section" id="special">
+    <div class="blob3"></div>
+    <div class="flowers-container">
+        <div class="section-header">
+            <h2 class="section-title">Цветы для особенных моментов</h2>
+            <p class="section-subtitle">Композиции, которые сохраняют красоту мгновения.</p>
+        </div>
+        <div class="glass-grid">
+            <a href="catalog.html?cat=mono" class="glass-card">
+                <div class="glass-img"><img src="img 41.jpg" alt="Монобукет" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">04</span>
+                    <h3>Монобукеты</h3>
+                    <p>Букеты из одного вида цветов, подчёркивающие красоту каждого бутона.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+            <a href="catalog.html?cat=box" class="glass-card">
+                <div class="glass-img"><img src="img 42.jpg" alt="Цветы в коробке" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">05</span>
+                    <h3>Цветы в коробках</h3>
+                    <p>Стильные цветочные композиции в элегантном оформлении.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+            <a href="catalog.html?cat=wedding" class="glass-card">
+                <div class="glass-img"><img src="img 43.jpg" alt="Свадебная композиция" onerror="this.style.display='none'"></div>
+                <div class="glass-body">
+                    <span class="glass-num">06</span>
+                    <h3>Свадебные композиции</h3>
+                    <p>Букеты невесты и цветочное оформление для торжественных событий.</p>
+                    <span class="glass-link">Перейти в каталог <span>→</span></span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= БАНОЧКА ПОЖЕЛАНИЙ ================= -->
+<section class="jar-promo-section">
+    <div class="jar-promo">
+        <div class="jar-promo-content">
+            <span class="jar-promo-label">A LITTLE SURPRISE FOR YOU</span>
+
+            <h2>Маленькое чудо <em>для вас</em></h2>
+
+            <p>
+                Каждый заказ скрывает особенный сюрприз.
+                Встряхните волшебную баночку и узнайте,
+                какой подарок приготовлен именно для вас!
+            </p>
+
+            <a href="jar.html" class="jar-promo-btn">
+                Открыть баночку →
+            </a>
+
+            <span class="jar-promo-note">
+                Скидки, подарки и приятные неожиданности ✿
+            </span>
+        </div>
+
+        <div class="jar-promo-decoration">
+            <span>✿</span>
+            <span class="jar-promo-heart">♡</span>
+            <span>✧</span>
+        </div>
+    </div>
+</section>
+<!-- ================= ОТЗЫВЫ И ОБРАТНАЯ СВЯЗЬ ================= -->
+<section class="feedback-section" id="feedback">
+  <div class="feedback-decor feedback-decor-one"></div>
+  <div class="feedback-decor feedback-decor-two"></div>
+  <div class="feedback-wrap">
+    <div class="feedback-heading">
+      <span class="feedback-kicker">A LITTLE NOTE FROM YOU</span>
+      <h2>Ваше мнение — часть<br><em>нашей истории</em></h2>
+      <p>Расскажите, что вам понравилось, а что можно сделать лучше. Ваш отзыв поможет Garden Wonders становиться ещё уютнее.</p>
+    </div>
+
+    <div class="feedback-layout">
+      <div class="feedback-note">
+        <span class="feedback-flower" aria-hidden="true">✿</span>
+        <p class="feedback-note-title">Каждое мнение важно</p>
+        <p>Заполнение займёт всего пару минут. Можно поделиться впечатлением о дизайне сайта, каталоге или самой идее студии.</p>
+        <div class="feedback-note-bottom"><span>01</span><span>Спасибо, что вы с нами</span></div>
+      </div>
+
+      <form class="feedback-form" id="feedbackForm" action="https://forminit.com/f/sjqsk5w35cr" method="POST" accept-charset="UTF-8">
+        <div class="feedback-form-top">
+          <span>GARDEN WONDERS</span>
+          <span>ФОРМА ОТЗЫВА</span>
+        </div>
+
+        <div class="feedback-fields-two">
+          <label class="feedback-field">
+            <span>Ваше имя <i>*</i></span>
+            <input type="text" name="fi-sender-fullName" placeholder="Как к вам обращаться?" autocomplete="name" required>
+          </label>
+          <label class="feedback-field">
+            <span>Электронная почта</span>
+            <input type="email" name="fi-sender-email" placeholder="name@example.com" autocomplete="email">
+          </label>
+        </div>
+
+        <fieldset class="feedback-rating">
+          <legend>Как бы вы оценили сайт? <i>*</i></legend>
+          <div class="rating-options" role="radiogroup" aria-label="Оценка сайта от 1 до 5">
+            <input type="radio" id="rating5" name="fi-text-rating" value="5 — Отлично" required><label for="rating5" title="5 из 5">★</label>
+            <input type="radio" id="rating4" name="fi-text-rating" value="4 — Хорошо"><label for="rating4" title="4 из 5">★</label>
+            <input type="radio" id="rating3" name="fi-text-rating" value="3 — Нормально"><label for="rating3" title="3 из 5">★</label>
+            <input type="radio" id="rating2" name="fi-text-rating" value="2 — Есть замечания"><label for="rating2" title="2 из 5">★</label>
+            <input type="radio" id="rating1" name="fi-text-rating" value="1 — Нужно улучшить"><label for="rating1" title="1 из 5">★</label>
+          </div>
+          <small class="rating-hint">Выберите от одной до пяти звёзд</small>
+        </fieldset>
+
+        <label class="feedback-field">
+          <span>Что вам особенно понравилось?</span>
+          <select name="fi-text-impression">
+            <option value="" selected>Выберите вариант</option>
+            <option>Дизайн и оформление</option>
+            <option>Каталог и композиции</option>
+            <option>Удобство навигации</option>
+            <option>Идея и содержание сайта</option>
+            <option>Всё вместе</option>
+          </select>
+        </label>
+
+        <label class="feedback-field">
+          <span>Ваш отзыв <i>*</i></span>
+          <textarea name="fi-text-message" rows="4" placeholder="Поделитесь впечатлениями или предложениями..." required></textarea>
+        </label>
+
+        <label class="feedback-consent">
+          <input type="checkbox" name="fi-text-consent" value="Согласен(на)" required>
+          <span>Подтверждаю отправку своего отзыва для учебного проекта.</span>
+        </label>
+
+        <div class="feedback-submit-row">
+          <button class="feedback-submit" type="submit">Отправить отзыв <span>↗</span></button>
+          <span class="feedback-privacy">Ваш отзыв будет использован<br>для улучшения проекта.</span>
+        </div>
+        <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="feedback-honeypot" aria-hidden="true">
+      </form>
+    </div>
+    <p class="feedback-footnote">✿ Спасибо за несколько минут вашего времени — для нас это действительно ценно.</p>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ / ПОДВАЛ ================= -->
+<footer class="site-footer" id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Garden Wonders</div>
+      <p class="footer-about">Ботаническая студия флористики. Живая поэзия в каждом лепестке — авторские букеты и композиции.</p>
+    </div>
+
+    <div>
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="tel:+375295098500">+375 (29) 509-85-00</a><button class="copy-btn" type="button" data-copy="+375 (29) 000-00-00">Копировать</button></li>
+        <li>г. Минск, ул. Цветочная, 12</li>
+        <li>Ежедневно, 9:00–21:00</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Разделы</h4>
+      <ul>
+        <li><a href="#flowers" data-scroll="#flowers">Каталог</a></li>
+        <li><a href="#special" data-scroll="#special">Особые моменты</a></li>
+        <li><a href="school.html">Школа флористики</a></li>
+        <li><a href="jar.html">Баночка пожеланий</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Мы в сети</h4>
+      <ul>
+        <li><a href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://instagram.com/your_username" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <a href="#flowers" class="footer-btn" data-scroll="#flowers" data-toast="Выберите букет в каталоге ✿">Заказать букет</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Garden Wonders. Все права защищены.</span>
+    <span>Искусство в каждом цветке ✿</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+
+<script src="extra.js"></script>
+<script src="site.js"></script>
+<script src="feedback.js"></script>
+</body>
+</html>

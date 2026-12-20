@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<script src="transition.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог | Garden Wonders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="extra.css">
+<style>
+.gw-order-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.gw-order-two label {
+    min-width: 0;
+}
+
+.gw-order-two input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 520px) {
+    .gw-order-two {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+<body class="cat-body">
+<div class="cat-wrap">
+  <div class="cat-top">
+    <div class="cat-logo">Garden Wonders</div>
+    <a class="back-link" id="back" href="index.html#flowers">← Вернуться к композициям</a>
+  </div>
+
+  <div class="cat-head">
+    <p class="cat-label">BOTANICAL STUDIO</p>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+
+  <nav class="cat-tabs" id="tabs"></nav>
+
+  <div class="cat-sort">
+    Сортировка:
+    <button data-s="def" class="on">По умолчанию</button>
+    <button data-s="asc">Дешевле</button>
+    <button data-s="desc">Дороже</button>
+  </div>
+
+  <div class="cat-grid" id="grid"></div>
+
+  <button class="gw-cart-fab" id="gwCartOpen" type="button" aria-label="Открыть корзину">
+    <span>Корзина</span><b id="gwCartCount">0</b>
+  </button>
+
+  <div class="gw-modal" id="gwCartModal" aria-hidden="true">
+    <div class="gw-modal-backdrop" data-close-cart></div>
+    <section class="gw-modal-panel" role="dialog" aria-modal="true" aria-labelledby="gwCartTitle">
+      <button class="gw-modal-close" type="button" data-close-cart aria-label="Закрыть">×</button>
+      <p class="gw-modal-kicker">GARDEN WONDERS • ORDER</p>
+      <h2 id="gwCartTitle">Ваш заказ</h2>
+      <div id="gwCartItems" class="gw-cart-items"></div>
+      <div class="gw-cart-total"><span>Итого</span><strong id="gwCartTotal">0 BYN</strong></div>
+
+      <form id="gwOrderForm" class="gw-order-form">
+        <h3>Контактные данные</h3>
+        <label>Ваше имя<input name="name" required maxlength="70" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон<input name="phone" required maxlength="30" autocomplete="tel" placeholder="+375 (__) ___-__-__"></label>
+        <label>Получение заказа
+          <select name="fulfillment" id="gwFulfillment" required>
+            <option value="Доставка">Доставка</option>
+            <option value="Самовывоз">Самовывоз</option>
+          </select>
+        </label>
+        <label id="gwAddressWrap">Адрес доставки<input name="address" id="gwAddress" maxlength="180" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></label>
+        <div class="gw-order-two">
+          <label>Желаемая дата<input type="date" name="date" id="gwDate" required></label>
+          <label>Время<input type="time" name="time" required></label>
+        </div>
+        <label>Комментарий к заказу<textarea name="comment" maxlength="500" rows="3" placeholder="Пожелания к букету или доставке (необязательно)"></textarea></label>
+        <label>Промокод из баночки (необязательно)
+          <input type="text" name="promo" maxlength="30" autocomplete="off" placeholder="Введите ваш промокод" style="text-transform:uppercase">
+        </label>
+        <label class="gw-consent"><input type="checkbox" name="consent" required> <span>Согласен(на) на обработку указанных данных для оформления и связи по заказу.</span></label>
+        <p class="gw-order-error" id="gwOrderError" role="alert"></p>
+        <button class="gw-submit" type="submit" id="gwSubmit">Оформить заказ <span>↗</span></button>
+        <p class="gw-order-hint">Оплата на сайте не производится. После оформления мы свяжемся с вами для подтверждения заказа.</p>
+      </form>
+
+      <div class="gw-order-success" id="gwOrderSuccess" hidden>
+        <div class="gw-success-flower">✿</div>
+        <h3>Заказ отправлен!</h3>
+        <p>Мы получили ваш заказ и свяжемся с вами для подтверждения.</p>
+        <div class="gw-code-box"><span>Ваш код</span><strong id="gwDiscountCode"></strong></div>
+        <button type="button" class="gw-copy-code" id="gwCopyCode">Скопировать код</button>
+        <button type="button" class="gw-submit" id="gwFinish">Готово</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="catalog-data.js"></script>
+<script>
+/* Состав: [название, количество]. Фото: подставьте свои файлы в img. Цены и составы — примеры, замените на реальные. */
+const CATS = window.GW_CATS;
+const p=new URLSearchParams(location.search);
+const key=CATS[p.get('cat')]?p.get('cat'):'mix';
+const cat=CATS[key];
+document.title=cat.title+' | Garden Wonders';
+title.textContent=cat.title; subtitle.textContent=cat.sub; back.href=cat.back;
+tabs.innerHTML=Object.entries(CATS).map(([k,c])=>`<a href="?cat=${k}" class="${k===key?'active':''}">${c.title}</a>`).join('');
+
+let sort='def';
+function render(){
+  let list=cat.items.map((it,i)=>({it,i}));
+  if(sort==='asc') list.sort((a,b)=>a.it[1]-b.it[1]);
+  if(sort==='desc') list.sort((a,b)=>b.it[1]-a.it[1]);
+  grid.innerHTML=list.map(({it,i},n)=>{
+    const [name,price,desc,comp]=it, img=cat.img[i%cat.img.length];
+    return `<article class="glass-card" style="animation-delay:${n*70}ms">
+      <div class="glass-img"><span class="badge">№ ${String(i+1).padStart(2,'0')}</span>
+        <img src="${encodeURI(img)}" alt="${name}" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="glass-body">
+        <h3>${name}</h3><p>${desc}</p>
+        <div class="price-row"><span class="price">${price} BYN</span>
+          <button class="btn-compose" type="button">Состав <span>▾</span></button></div>
+        <button class="order-btn gw-add-button" type="button" data-add-to-cart data-cat="${key}" data-index="${i}">Добавить в корзину <span>＋</span></button>
+        <div class="compose"><div class="compose-inner">
+          <ul>${comp.map(c=>`<li><span>${c[0]}</span><b>${c[1]} шт.</b></li>`).join('')}
+        </div></div>
+      </div></article>`;}).join('');
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.btn-compose');if(b)b.closest('.glass-card').classList.toggle('open');});
+document.querySelector('.cat-sort').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;
+  document.querySelectorAll('.cat-sort button').forEach(x=>x.classList.toggle('on',x===b));render();});
+render();
+
+// ===== Корзина и оформление заказа =====
+(function () {
+  // Вставьте данные своего Telegram-бота сюда, как на странице school.html.
+  const BOT_TOKEN = '';
+  const CHAT_ID = '';
+  const cart = [];
+  const modal = document.getElementById('gwCartModal');
+  const openBtn = document.getElementById('gwCartOpen');
+  const itemsBox = document.getElementById('gwCartItems');
+  const countBox = document.getElementById('gwCartCount');
+  const totalBox = document.getElementById('gwCartTotal');
+  const form = document.getElementById('gwOrderForm');
+  const errorBox = document.getElementById('gwOrderError');
+  const successBox = document.getElementById('gwOrderSuccess');
+  const fulfillment = document.getElementById('gwFulfillment');
+  const address = document.getElementById('gwAddress');
+  const addressWrap = document.getElementById('gwAddressWrap');
+  const dateInput = document.getElementById('gwDate');
+  const submitBtn = document.getElementById('gwSubmit');
+
+  const today = new Date();
+  dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  function product(cat, index) {
+    const item = CATS[cat] && CATS[cat].items[index];
+    if (!item) return null;
+    return { category: cat, index: Number(index), name: item[0], price: Number(item[1]) };
+  }
+  function total() {
+    return cart.reduce((sum, row) => sum + row.price * row.quantity, 0);
+  }
+  function openCart() {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('gw-modal-open');
+  }
+  function closeCart() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('gw-modal-open');
+  }
+  function renderCart() {
+    const count = cart.reduce((sum, row) => sum + row.quantity, 0);
+    countBox.textContent = count;
+    openBtn.classList.toggle('has-items', count > 0);
+    totalBox.textContent = total() + ' BYN';
+    if (!cart.length) {
+      itemsBox.innerHTML = '<p class="gw-cart-empty">Корзина пока пуста. Добавьте понравившиеся композиции.</p>';
+      form.hidden = true;
+      return;
+    }
+    form.hidden = false;
+    itemsBox.innerHTML = cart.map((row, i) => `
+      <div class="gw-cart-row" data-row="${i}">
+        <div class="gw-cart-product"><strong>${row.name}</strong><span>${row.price} BYN за шт.</span></div>
+        <div class="gw-cart-controls">
+          <button type="button" data-qty="-1" aria-label="Уменьшить">−</button>
+          <b>${row.quantity}</b>
+          <button type="button" data-qty="1" aria-label="Увеличить">+</button>
+          <button type="button" class="gw-remove" data-remove aria-label="Удалить">×</button>
+        </div>
+      </div>`).join('');
+  }
+  function addProduct(cat, index) {
+    const p = product(cat, index);
+    if (!p) return;
+    const existing = cart.find(row => row.category === cat && row.index === Number(index));
+    if (existing) existing.quantity = Math.min(existing.quantity + 1, 20);
+    else cart.push({ ...p, quantity: 1 });
+    renderCart();
+    openCart();
+  }
+
+  document.addEventListener('click', function (event) {
+    const add = event.target.closest('[data-add-to-cart]');
+    if (add) {
+      addProduct(add.dataset.cat, add.dataset.index);
+      return;
+    }
+    if (event.target.closest('#gwCartOpen')) { openCart(); return; }
+    if (event.target.closest('[data-close-cart]')) { closeCart(); return; }
+    const rowEl = event.target.closest('.gw-cart-row');
+    if (rowEl) {
+      const row = cart[Number(rowEl.dataset.row)];
+      if (!row) return;
+      const qty = event.target.closest('[data-qty]');
+      if (qty) row.quantity = Math.max(1, Math.min(20, row.quantity + Number(qty.dataset.qty)));
+      if (event.target.closest('[data-remove]')) cart.splice(Number(rowEl.dataset.row), 1);
+      renderCart();
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeCart(); });
+
+  function toggleAddress() {
+    const delivery = fulfillment.value === 'Доставка';
+    addressWrap.hidden = !delivery;
+    address.required = delivery;
+  }
+  fulfillment.addEventListener('change', toggleAddress);
+  toggleAddress();
+
+  document.getElementById('gwFinish').addEventListener('click', function () {
+    cart.length = 0;
+    form.reset();
+    form.hidden = false;
+    successBox.hidden = true;
+    errorBox.textContent = '';
+    toggleAddress();
+    renderCart();
+    closeCart();
+  });
+  document.getElementById('gwCopyCode').addEventListener('click', async function () {
+    const code = document.getElementById('gwDiscountCode').textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      this.textContent = 'Скопировано ✓';
+    } catch (_) {
+      this.textContent = 'Код: ' + code;
+    }
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    errorBox.textContent = '';
+    if (!cart.length) {
+      errorBox.textContent = 'Сначала добавьте композицию в корзину.';
+      return;
+    }
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      phone: String(data.get('phone') || '').trim(),
+      fulfillment: String(data.get('fulfillment') || ''),
+      address: String(data.get('address') || '').trim(),
+      date: String(data.get('date') || ''),
+      time: String(data.get('time') || ''),
+      comment: String(data.get('comment') || '').trim(),
+      promo: String(data.get('promo') || '').trim().toUpperCase(),
+      consent: data.get('consent') === 'on',
+      items: cart.map(row => ({ category: row.category, index: row.index, quantity: row.quantity }))
+    };
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем заказ…';
+    try {
+      if (!BOT_TOKEN || BOT_TOKEN.includes('ВСТАВЬТЕ_') || !CHAT_ID || CHAT_ID.includes('ВСТАВЬТЕ_')) {
+        throw new Error('Сначала укажите BOT_TOKEN и CHAT_ID в начале кода корзины.');
+      }
+      const escapeHtml = value => String(value ?? '').replace(/[&<>\"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[ch]));
+      const orderNumber = 'GW-' + Date.now().toString().slice(-8);
+      const orderLines = cart.map(row => `• ${escapeHtml(row.name)} — ${row.quantity} шт. × ${row.price} BYN = ${(Number(row.price) * row.quantity).toFixed(2)} BYN`);
+      const total = cart.reduce((sum, row) => sum + Number(row.price) * row.quantity, 0);
+      const message = [
+        `<b>🌸 НОВЫЙ ЗАКАЗ ${orderNumber}</b>`,
+        '',
+        '<b>Состав заказа:</b>',
+        ...orderLines,
+        `<b>Итого: ${total.toFixed(2)} BYN</b>`,
+        '',
+        `<b>Имя:</b> ${escapeHtml(payload.name)}`,
+        `<b>Телефон:</b> ${escapeHtml(payload.phone)}`,
+        `<b>Получение:</b> ${escapeHtml(payload.fulfillment)}`,
+        ...(payload.fulfillment === 'Доставка' ? [`<b>Адрес:</b> ${escapeHtml(payload.address)}`] : []),
+        `<b>Дата:</b> ${escapeHtml(payload.date)}`,
+        `<b>Время:</b> ${escapeHtml(payload.time)}`,
+        `<b>Комментарий:</b> ${escapeHtml(payload.comment || 'нет')}`,
+        `<b>Промокод:</b> ${escapeHtml(payload.promo || 'не указан')}`
+      ].join('\n');
+      const response = await fetch(
+  `https://api.telegram.org/bot${BOT_TOKEN.trim()}/sendMessage?chat_id=${encodeURIComponent(CHAT_ID.trim())}&text=${encodeURIComponent(message)}&parse_mode=HTML`,
+  {
+    method: 'GET',
+    mode: 'cors'
+  }
+);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.description || 'Telegram не принял заказ. Проверьте токен, CHAT_ID и нажмите /start в боте.');
+      const discountCode = 'FLOWER' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      document.getElementById('gwDiscountCode').textContent = discountCode;
+      renderCart();
+      form.hidden = true;
+      successBox.hidden = false;
+    } catch (error) {
+      errorBox.textContent = error.message || 'Не удалось отправить заказ. Проверьте подключение к интернету.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Оформить заказ <span>↗</span>';
+    }
+  });
+
+  renderCart();
+})();
+
+</script>
+<script src="extra.js"></script>
+</body>
+</html>

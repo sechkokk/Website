@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<script src="transition.js"></script>
+<link rel="stylesheet" href="shop.css">
+<script src="config.js"></script>
+<script src="shop.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Баночка пожеланий | Garden Wonders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#5D593C;--sage:#78866a;--sage-d:#59694d;--rose:#904d49;--blush:#D29E9E;--cream:#faf7f2;--ink:#3b3a2c;--muted:#7a7966;--gold:#b79a62;
+  --frame-pad:15%;               /* отступ текста от рамки, если используете свои картинки-рамки */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbf3ee,#f7ece6 60%,#f3e4dc);overflow-x:hidden;position:relative}
+body::before,body::after,.bg3{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.6}
+body::before{width:560px;height:560px;left:-160px;top:-120px;background:#ecc9c6}
+body::after{width:620px;height:620px;right:-200px;bottom:-160px;background:#d3dcc1}
+.bg3{position:fixed;width:380px;height:380px;left:48%;top:30%;background:#f4e1b9;opacity:.45}
+
+/* фоновые лепестки */
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;top:-40px;width:14px;height:16px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#f6cfd0,#fff8);opacity:.7;animation:amb linear infinite}
+@keyframes amb{to{transform:translate3d(var(--dx,60px),110vh,0) rotate(540deg)}}
+
+/* шапка */
+.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 5%}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:var(--olive)}
+.back{font-size:13px;text-decoration:none;color:var(--sage-d);padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(120,134,106,.35);backdrop-filter:blur(10px);transition:.3s}
+.back:hover{background:var(--sage);color:#fff}
+
+/* сцена */
+.stage{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:10px 5% 80px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 90px)}
+.eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rose);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--rose)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(46px,6.4vw,88px);line-height:.98;color:var(--olive)}
+h1 em{color:var(--rose);font-weight:500}
+.lead{margin-top:22px;font-size:15px;line-height:1.9;color:var(--muted);max-width:480px}
+.steps{display:flex;gap:18px;margin:28px 0 30px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--olive)}
+.st b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--blush),var(--rose))}
+
+/* форма */
+.panel{padding:26px;border-radius:28px;max-width:500px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.38));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid #fff;box-shadow:0 34px 60px -30px rgba(93,89,60,.5),inset 0 1px 0 #fff}
+.panel label{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.panel input{flex:1;min-width:170px;font-family:inherit;font-size:16px;letter-spacing:2px;text-transform:uppercase;padding:15px 18px;border-radius:16px;
+  border:1px solid rgba(120,134,106,.35);background:rgba(255,255,255,.85);color:var(--ink);outline:none;transition:.3s}
+.panel input::placeholder{text-transform:none;letter-spacing:0;color:#aaa896}
+.panel input:focus{border-color:var(--sage);box-shadow:0 0 0 5px rgba(120,134,106,.16);background:#fff}
+.panel input.bad{border-color:#b04545;animation:bad .5s}
+@keyframes bad{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.btn{font-family:inherit;font-size:14px;font-weight:500;letter-spacing:.4px;cursor:pointer;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 28px;border-radius:999px;border:none;background:linear-gradient(135deg,#86957a,#59694d);box-shadow:0 14px 28px -10px rgba(89,105,77,.7);transition:.35s}
+.btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 20px 34px -12px rgba(89,105,77,.8)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--olive);box-shadow:none;border:1px solid rgba(93,89,60,.3)}
+.hint{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--muted);min-height:20px}
+.hint.err{color:#b04545}
+.rules{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.7}
+.rules span{color:var(--rose)}
+
+/* баночка */
+.jar-zone{position:relative;display:grid;place-items:center;min-height:540px}
+.halo{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.9),rgba(255,236,190,0) 65%);opacity:.45;transition:opacity .8s,transform .8s}
+.jar-zone.glow .halo{opacity:1;transform:scale(1.25)}
+.jar-wrap{position:relative;z-index:2;transition:transform .25s ease-out;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jar{width:min(380px,82vw);display:block;transform-origin:50% 92%;animation:float 5s ease-in-out infinite;overflow:visible;filter:drop-shadow(0 30px 24px rgba(93,89,60,.25))}
+@keyframes float{50%{transform:translateY(-12px) rotate(.8deg)}}
+.jar.phys{animation:none}
+#lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .7s .2s}
+.jar.open #lid{transform:translate(110px,-120px) rotate(38deg);opacity:0}
+.tap{position:absolute;bottom:0;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);opacity:.8;animation:tap 2.4s ease-in-out infinite}
+@keyframes tap{50%{opacity:.35;transform:translateY(4px)}}
+
+/* летящее послание */
+.note{position:fixed;left:0;top:0;z-index:120;width:84px;height:38px;margin:-19px 0 0 -42px;border-radius:8px;pointer-events:none;
+  background:linear-gradient(180deg,#fffdf8,#f4e8d6);box-shadow:0 10px 26px -6px rgba(93,89,60,.55),inset 0 0 0 1px rgba(144,77,73,.25)}
+.note::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:12px;margin-left:-6px;background:linear-gradient(180deg,#e7a7ae,#c26b78);border-radius:3px}
+.note::after{content:"✿";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;z-index:2}
+
+/* окно с посланием */
+#reveal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;overflow:auto;
+  background:rgba(250,243,237,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#reveal.show{opacity:1;visibility:visible}
+.reveal-inner{display:flex;flex-direction:column;align-items:center;gap:22px;margin:auto}
+.msg{position:relative;width:min(92vw,470px);min-height:560px;border-radius:26px;
+  background:radial-gradient(circle at 50% 30%,#fffefb,#faf1e7 70%,#f4e6d8);
+  box-shadow:0 50px 90px -30px rgba(93,89,60,.6),0 12px 30px -10px rgba(144,77,73,.3)}
+.msg.legend{box-shadow:0 0 0 2px rgba(183,154,98,.55),0 0 70px 6px rgba(244,214,140,.65),0 50px 90px -30px rgba(93,89,60,.6)}
+.msg.legend::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);background-size:250% 100%;animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+.frame{position:absolute;inset:0;pointer-events:none}
+.frame svg,.frame img{width:100%;height:100%;display:block}
+.frame img{object-fit:fill}
+.msg-body{position:relative;z-index:2;min-height:560px;padding:58px 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.msg.has-img .msg-body{padding:var(--frame-pad)}
+.msg-body>*{opacity:0;transform:translateY(14px)}
+.msg.in .msg-body>*{opacity:1;transform:none;transition:opacity .8s ease,transform .8s ease}
+.rarity{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.orn{margin:12px 0 10px;color:var(--rose);width:160px}
+.kind{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--sage-d)}
+.m-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:clamp(32px,6vw,44px);line-height:1.08;color:var(--olive);margin:12px 0 14px}
+.m-text{font-size:14px;line-height:1.85;color:#6b6a58;max-width:340px}
+.codebox{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 12px 10px 18px;border-radius:14px;border:1.5px dashed rgba(144,77,73,.55);background:rgba(255,255,255,.7)}
+.codebox small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.codebox b{font-family:'Montserrat',sans-serif;font-size:18px;letter-spacing:3px;color:var(--rose);font-weight:600}
+.codebox button{font-family:inherit;font-size:12px;cursor:pointer;color:#fff;background:var(--sage);border:none;border-radius:999px;padding:8px 14px;transition:.3s}
+.codebox button:hover{background:var(--sage-d)}
+.valid{margin-top:14px;font-size:12px;color:var(--muted)}
+.seen{margin-top:8px;font-size:11.5px;color:var(--rose);font-style:italic}
+.sign{margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--olive)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity .7s .9s,transform .7s .9s}
+#reveal.show .actions.in{opacity:1;transform:none}
+
+#fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:200;pointer-events:none}
+
+@media(max-width:900px){
+  .stage{grid-template-columns:1fr;gap:10px;padding-bottom:60px}
+  .jar-zone{order:-1;min-height:430px}
+  .halo{width:340px;height:340px}
+  .msg-body{padding:48px 34px}
+}
+@media(prefers-reduced-motion:reduce){.amb{display:none}.jar{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bg3"></div>
+<div class="amb" id="amb"></div>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="logo">Garden Wonders</div>
+  <a class="back" href="index.html">← На главную</a>
+</header>
+
+<main class="stage">
+
+  <section class="intro">
+    <div class="eyebrow">Акция для наших клиентов</div>
+    <h1>Баночка<br><em>пожеланий</em></h1>
+    <p class="lead">Каждый заказ — повод для маленького чуда. Введите код своего заказа, встряхните баночку, и из неё вылетит послание: тёплое пожелание, скидка или подарок от студии.</p>
+
+    <div class="steps">
+      <div class="st"><b>1</b>Введите код заказа</div>
+      <div class="st"><b>2</b>Встряхните баночку</div>
+      <div class="st"><b>3</b>Получите послание</div>
+    </div>
+
+    <form class="panel" id="orderForm" autocomplete="off">
+      <label for="order">Код заказа</label>
+      <div class="row">
+        <input id="order" type="text" maxlength="20" placeholder="Например, GW-4821-K">
+        <button class="btn" id="go" type="submit">Встряхнуть ✨</button>
+      </div>
+      <div class="hint" id="hint">Код вы получаете после оформления заказа на сайте.</div>
+    </form>
+
+    <p class="rules"><span>✿</span> Одна баночка — на один заказ. Промокоды действуют 30 дней.<br><span>✿</span> Ещё нет кода? <a href="catalog.html?cat=ready" style="color:var(--rose)">Выберите букет и оформите заказ →</a></p>
+  </section>
+
+  <section class="jar-zone" id="zone">
+    <div class="halo"></div>
+
+    <div class="jar-wrap" id="jarWrap">
+      <svg class="jar" id="jar" viewBox="0 0 320 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Стеклянная баночка с пожеланиями">
+        <defs>
+          <clipPath id="body"><path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z"/></clipPath>
+          <filter id="bl"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="bl2"><feGaussianBlur stdDeviation="1.2"/></filter>
+          <pattern id="cork" width="9" height="9" patternUnits="userSpaceOnUse">
+            <rect width="9" height="9" fill="#d8b987"/><circle cx="2" cy="2" r="1.1" fill="#b38d5c"/><circle cx="6.5" cy="4.5" r="1" fill="#c4a06f"/>
+            <circle cx="3.5" cy="7.5" r=".8" fill="#a67f50"/><circle cx="8" cy="1" r=".6" fill="#9c7648"/>
+          </pattern>
+          <linearGradient id="glassG" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".1"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".88" stop-color="#fff" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+          </linearGradient>
+          <linearGradient id="glassV" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#d9b7ad" stop-opacity=".3"/>
+          </linearGradient>
+          <linearGradient id="baseG" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".4" stop-color="#e9f0ea" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+          </linearGradient>
+          <linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="90" y2="0" gradientTransform="translate(-60 0)">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="capG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+          <radialGradient id="glowI" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- тень и световой блик на столе -->
+        <ellipse cx="160" cy="396" rx="118" ry="13" fill="#5D593C" fill-opacity=".3" filter="url(#bl)"/>
+        <ellipse cx="226" cy="402" rx="62" ry="7" fill="#ffe7b0" fill-opacity=".55" filter="url(#bl)"/>
+
+        <!-- задняя стенка и дальний край горлышка -->
+        <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="#fff" fill-opacity=".1"/>
+        <ellipse cx="160" cy="85" rx="50" ry="7" fill="#fff" fill-opacity=".18" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
+
+        <!-- содержимое -->
+        <g clip-path="url(#body)">
+          <rect x="40" y="110" width="240" height="285" fill="url(#glowI)"/>
+          <g id="items"></g>
+        </g>
+
+        <!-- стекло -->
+        <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="url(#glassG)"/>
+        <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="url(#glassV)"/>
+        <g clip-path="url(#body)">
+          <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="13"/>
+          <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="none" stroke="#8fb09f" stroke-opacity=".35" stroke-width="3.5"/>
+          <path d="M46 360 C100 374 220 374 274 360 L280 400 L40 400 Z" fill="url(#baseG)"/>
+          <path d="M46 361 C100 375 220 375 274 361" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+          <path d="M52 370 C110 384 210 384 268 370" fill="none" stroke="#8fb09f" stroke-opacity=".35" stroke-width="1"/>
+          <rect x="0" y="90" width="320" height="300" fill="url(#sheen)" id="sheenRect"/>
+        </g>
+        <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1.8"/>
+        <path d="M112 84 L112 108 C112 128 52 132 46 170 L44 330 C44 368 70 388 108 388 L212 388 C250 388 276 368 276 330 L274 170 C268 132 208 128 208 108 L208 84 Z" fill="none" stroke="rgba(93,89,60,.22)" stroke-width=".8" transform="translate(.6 .8)"/>
+
+        <!-- отражения окна -->
+        <path d="M58 176 C54 222 54 282 60 334 C64 336 70 336 72 332 C66 282 66 224 72 182 C70 174 62 172 58 176Z" fill="url(#hl)" fill-opacity=".85"/>
+        <path d="M78 164 C74 172 72 178 72 186" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M256 188 C259 230 257 282 252 320" stroke="#fff" stroke-opacity=".5" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <path d="M262 190 C264 224 263 262 260 292" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M118 112 C112 122 96 128 84 138" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M70 352 C90 366 130 372 168 372" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- пузырьки в толстом дне -->
+        <g fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".7" stroke-width=".7">
+          <circle cx="92" cy="372" r="1.6"/><circle cx="130" cy="376" r="1"/><circle cx="212" cy="374" r="1.9"/><circle cx="244" cy="368" r="1.1"/><circle cx="180" cy="379" r=".9"/>
+        </g>
+
+        <!-- ближний край горлышка -->
+        <path d="M108 84 C130 94 190 94 212 84" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.2"/>
+        <path d="M112 90 C132 98 188 98 208 90" fill="none" stroke="#8fb09f" stroke-opacity=".4" stroke-width="1"/>
+
+        <!-- этикетка -->
+        <g transform="rotate(-3 160 262)">
+          <rect x="102" y="228" width="116" height="68" rx="10" fill="#fffaf1" fill-opacity=".95" stroke="rgba(144,77,73,.4)" stroke-width="1"/>
+          <rect x="107" y="233" width="106" height="58" rx="7" fill="none" stroke="rgba(183,154,98,.7)" stroke-width=".8" stroke-dasharray="2 3"/>
+          <text x="160" y="258" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="19" fill="#5D593C">Баночка</text>
+          <text x="160" y="278" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="19" fill="#904d49">пожеланий</text>
+        </g>
+
+        <!-- шпагат, бантик и веточки -->
+        <path d="M110 100 C140 111 180 111 210 100" stroke="#b8976a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M110 99 C140 110 180 110 210 99" stroke="#e3cba2" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/>
+        <g id="bowFlowers"></g>
+        <g>
+          <path d="M160 108 C140 92 124 104 134 116 C142 122 154 116 160 108Z" fill="#d98c96"/>
+          <path d="M160 108 C180 92 196 104 186 116 C178 122 166 116 160 108Z" fill="#c97b88"/>
+          <path d="M160 108 C154 124 148 134 144 144" stroke="#c97b88" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M160 108 C166 124 174 132 180 140" stroke="#d98c96" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="160" cy="109" r="5.5" fill="#904d49"/>
+        </g>
+
+        <!-- пробковая крышка -->
+        <g id="lid">
+          <path d="M120 84 L122 58 L198 58 L200 84 Z" fill="url(#cork)" stroke="rgba(93,89,60,.35)"/>
+          <rect x="104" y="36" width="112" height="26" rx="10" fill="url(#cork)" stroke="rgba(93,89,60,.4)"/>
+          <rect x="104" y="36" width="112" height="26" rx="10" fill="url(#capG)"/>
+          <path d="M112 44 H208" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="160" cy="62" rx="38" ry="3" fill="#6b5233" fill-opacity=".25"/>
+          <g id="lidFlower"></g>
+        </g>
+
+        <!-- цветочки у основания -->
+        <g id="decor"></g>
+      </svg>
+    </div>
+    <div class="tap" id="tap">нажмите на баночку — она встряхнётся</div>
+  </section>
+
+</main>
+
+<!-- ПОСЛАНИЕ -->
+<div id="reveal" aria-hidden="true">
+  <div class="reveal-inner">
+    <article class="msg" id="card">
+      <div class="frame" id="frame"></div>
+      <div class="msg-body">
+        <div class="rarity" id="rarity"></div>
+        <svg class="orn" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 10H62M98 10H156"/><path d="M80 3L87 10L80 17L73 10Z" fill="currentColor" fill-opacity=".25"/><circle cx="66" cy="10" r="1.6" fill="currentColor"/><circle cx="94" cy="10" r="1.6" fill="currentColor"/></svg>
+        <div class="kind" id="kind"></div>
+        <h2 class="m-title" id="mTitle"></h2>
+        <p class="m-text" id="mText"></p>
+        <div class="codebox" id="codebox" hidden><div><small>промокод</small><br><b id="code"></b></div><button type="button" id="copy">Копировать</button></div>
+        <div class="valid" id="valid"></div>
+        <div class="seen" id="seen" hidden></div>
+        <div class="sign">Garden Wonders ✿</div>
+      </div>
+    </article>
+    <div class="actions" id="actions">
+      <a class="btn" href="catalog.html?cat=ready">Выбрать букет →</a>
+      <button class="btn ghost" type="button" id="again">Другой заказ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   НАСТРОЙКИ
+   ===================================================================== */
+
+/* Рамки для послания. Положите свои картинки (PNG с прозрачной серединой) рядом с файлом
+   и впишите имена сюда, например:  ['frame1.png', 'frame2.png', 'frame3.png']
+   Пока список пустой — рисуется встроенная ажурная рамка.
+   Если текст «налезает» на узор — увеличьте --frame-pad в начале CSS. */
+const FRAME_IMAGES = [];
+
+/* Призы. w — «вес» (чем больше, тем чаще выпадает).
+   rarity: 0 обычное, 1 редкое, 2 легендарное. code — начало промокода (если нужен). */
+const PRIZES = [
+  /* --- СКИДКИ --- */
+  {icon:'🏷️', kind:'Скидка', rarity:0, w:16, code:'GW5',  title:'−5% на следующий заказ',  text:'Спасибо, что выбираете нас! Назовите промокод при оформлении следующего букета.'},
+  {icon:'🏷️', kind:'Скидка', rarity:0, w:12, code:'GW7',  title:'−7% на следующий заказ',  text:'Небольшая радость к вашему следующему букету. Промокод сработает на любую композицию.'},
+  {icon:'🏷️', kind:'Скидка', rarity:0, w:14, code:'GW10', title:'−10% на следующий заказ', text:'Маленький подарок за ваш выбор. Пусть следующий букет будет ещё прекраснее.'},
+  {icon:'🏷️', kind:'Скидка', rarity:0, w:8,  code:'GW12', title:'−12% на любой букет',     text:'Баночка отсыпала вам чуть больше обычного. Пользуйтесь на здоровье!'},
+  {icon:'🏷️', kind:'Скидка', rarity:1, w:7,  code:'GW15', title:'−15% на следующий заказ', text:'Редкая удача! Баночка выбрала для вас особенную скидку.'},
+  {icon:'🏷️', kind:'Скидка', rarity:1, w:4,  code:'GW20', title:'−20% на любую композицию', text:'Очень щедрое послание. Выбирайте самый красивый букет — скидка ваша.'},
+  {icon:'🏷️', kind:'Скидка', rarity:1, w:3,  code:'HALF', title:'Второй букет за полцены', text:'Закажите два букета — второй обойдётся вам вдвое дешевле. Идеально, чтобы порадовать близкого.'},
+  /* --- ПОДАРКИ --- */
+  {icon:'🎁', kind:'Подарок', rarity:0, w:10, code:'FREE', title:'Бесплатная доставка',     text:'Следующий букет мы привезём вам без оплаты доставки.'},
+  {icon:'🎁', kind:'Подарок', rarity:0, w:8,  code:'CARD', title:'Открытка ручной работы',  text:'Вложим в ваш следующий заказ открытку с вашими тёплыми словами.'},
+  {icon:'🎁', kind:'Подарок', rarity:0, w:7,  code:'WRAP', title:'Крафт-упаковка с лентой', text:'Упакуем ваш следующий букет в эко-крафт с шёлковой лентой — бесплатно.'},
+  {icon:'🎁', kind:'Подарок', rarity:1, w:5,  code:'SACHE',title:'Саше с сухоцветами',      text:'Маленький ароматный сюрприз, который сохранит запах сада надолго.'},
+  {icon:'🎁', kind:'Подарок', rarity:1, w:4,  code:'DRY',  title:'Букетик сухоцветов',      text:'Нежный букетик из сухоцветов для вашего интерьера — он будет радовать месяцами.'},
+  /* --- БЕСПЛАТНЫЕ БУКЕТЫ --- */
+  {icon:'💐', kind:'Букет в подарок', rarity:1, w:3, code:'MINI',     title:'Мини-букет в подарок',          text:'Баночка дарит вам маленький букет! Назовите промокод — и мы соберём его для вас бесплатно.'},
+  {icon:'💐', kind:'Букет в подарок', rarity:1, w:3, code:'GIFT100',  title:'Букет в подарок от 100 BYN',    text:'При заказе от 100 BYN второй небольшой букет мы подарим вам.'},
+  {icon:'💐', kind:'Бесплатный букет', rarity:2, w:1, code:'BOUQUET', title:'Бесплатный букет «Нежность»',   text:'Невероятно! Баночка выбрала для вас целый букет. Мы соберём его бесплатно — просто назовите промокод.'},
+  {icon:'💐', kind:'Бесплатный букет', rarity:2, w:1, code:'BOUQUET100', title:'Букет на ваш выбор до 100 BYN', text:'Главный приз нашей баночки! Выберите любой букет из каталога стоимостью до 100 BYN — он ваш.'},
+  /* --- ШКОЛА ФЛОРИСТИКИ --- */
+  {icon:'🎓', kind:'Школа флористики', rarity:1, w:5, code:'SCHOOL10', title:'−10% на курс в школе',      text:'Научитесь собирать такие букеты сами — скидка действует на любой курс.'},
+  {icon:'🎓', kind:'Школа флористики', rarity:1, w:3, code:'TRIAL',    title:'Бесплатный пробный урок',   text:'Приходите в нашу студию на пробное занятие — познакомимся и соберём первый букет вместе.'},
+  {icon:'🎓', kind:'Легендарный подарок', rarity:2, w:1, code:'MASTER', title:'Бесплатное место на мастер-классе', text:'Баночка открыла для вас самое редкое послание! Приглашаем на мастер-класс в нашу студию.'},
+  {icon:'🏷️', kind:'Легендарная скидка', rarity:2, w:1, code:'GW25', title:'−25% на следующий букет', text:'Невероятная удача! Это самая щедрая скидка из нашей баночки.'},
+  /* --- ПОЖЕЛАНИЯ --- */
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Пусть утро начинается с цветов',   text:'Пусть каждый день приносит тихую радость, а в доме всегда пахнет садом.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Пусть всё расцветает',             text:'Желаем, чтобы всё, о чём вы мечтаете, распускалось легко и вовремя.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Тепла, как в первый весенний день', text:'Пусть рядом будут те, кому хочется дарить цветы просто так.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Красота в каждом мгновении',       text:'Желаем замечать её в мелочах — в лепестке, в рассвете, в чьей-то улыбке.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Пусть сбываются тихие мечты',      text:'Самые важные желания часто говорят шёпотом. Пусть они обязательно сбудутся.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Лёгкости и нежности',              text:'Пусть дни будут лёгкими, как лепестки, а сердце — спокойным, как летний сад.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Больше причин улыбаться',          text:'Желаем, чтобы поводов для улыбки становилось всё больше — и больших, и совсем крошечных.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Пусть дом наполнится ароматом',    text:'Пусть в нём пахнет свежими цветами, домашним теплом и счастливыми вечерами.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Время для себя',                   text:'Найдите сегодня минутку, чтобы просто посидеть с чашкой чая и любимыми цветами.'},
+  {icon:'🌸', kind:'Пожелание', rarity:0, w:5, title:'Пусть вас окружают добрые люди',   text:'Желаем тепла от близких, внимания от друзей и красоты — повсюду, куда вы смотрите.'}
+];
+const RARITY = ['Обычное послание','Редкое послание','Легендарное послание'];
+const VALID_DAYS = 30;
+
+/* =====================================================================
+   ВСПОМОГАТЕЛЬНОЕ
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function hash(str){ let h = 2166136261; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,16777619); } return h>>>0; }
+/* код заказа проверяется по формату и контрольной букве (см. shop.js) — принимаются только настоящие коды */
+function normalize(s) {
+    return s.trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function validOrder(s) {
+    return /^FLOWER[A-Z0-9]{5}$/.test(s);
+}
+/* один и тот же номер заказа всегда даёт один и тот же приз */
+function pickPrize(order){
+  const h = hash(order), total = PRIZES.reduce((s,p)=>s+p.w,0);
+  let r = h % total;
+  for (const p of PRIZES){ if (r < p.w) return {prize:p, h}; r -= p.w; }
+  return {prize:PRIZES[0], h};
+}
+function seenGet(){ try{ return JSON.parse(localStorage.getItem('gwJar')||'{}'); }catch(_){ return {}; } }
+function seenSet(o){ try{ localStorage.setItem('gwJar', JSON.stringify(o)); }catch(_){} }
+
+/* фоновые лепестки */
+(function(){
+  if (reduce) return;
+  const box = $('amb');
+  for (let i=0;i<14;i++){
+    const p = document.createElement('i');
+    p.style.cssText = `left:${rnd(0,100)}%;--dx:${rnd(-120,160)}px;animation-duration:${rnd(14,26)}s;animation-delay:${-rnd(0,22)}s;transform:scale(${rnd(.6,1.4)})`;
+    box.appendChild(p);
+  }
+})();
+
+/* =====================================================================
+   ЭФФЕКТЫ (canvas): лепестки, искры
+   ===================================================================== */
+const fx = $('fx'), cx = fx.getContext('2d');
+let FW, FH, DPR;
+function fxResize(){ DPR = Math.min(devicePixelRatio||1,2); FW = innerWidth; FH = innerHeight; fx.width = FW*DPR; fx.height = FH*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+fxResize(); addEventListener('resize', fxResize);
+
+const parts = []; let fxRaf = 0, fxLast = 0;
+const PETAL_COLORS = ['#f6c9cc','#eba3aa','#fbe0dc','#d98c96','#fff1ee','#f2bdb7'];
+function petal(x,y,vx,vy,size,color){
+  parts.push({t:'p',x,y,vx,vy,g:rnd(260,420),s:size||rnd(7,13),c:color||PETAL_COLORS[Math.floor(Math.random()*PETAL_COLORS.length)],
+    rot:rnd(0,6.28),vr:rnd(-5,5),flip:rnd(0,6.28),fs:rnd(3,8),life:rnd(2.2,3.6),max:3.6});
+}
+function spark(x,y,vx,vy,size,color){
+  parts.push({t:'s',x,y,vx,vy,g:rnd(-20,120),s:size||rnd(3,7),c:color||(Math.random()<.5?'#f6dc94':'#ffffff'),rot:0,vr:rnd(-2,2),life:rnd(.6,1.3),max:1.3});
+}
+function burst(x,y,o){
+  o = Object.assign({petals:36,sparks:26,power:1,up:1}, o||{});
+  for (let i=0;i<o.petals;i++){ const a = rnd(0,6.283), v = rnd(120,520)*o.power; petal(x,y,Math.cos(a)*v,Math.sin(a)*v - 220*o.up); }
+  for (let i=0;i<o.sparks;i++){ const a = rnd(0,6.283), v = rnd(60,420)*o.power; spark(x,y,Math.cos(a)*v,Math.sin(a)*v - 120*o.up); }
+  fxStart();
+}
+function rain(n){ for (let i=0;i<n;i++) petal(rnd(0,FW),rnd(-200,-20),rnd(-40,40),rnd(60,160)); fxStart(); }
+function fxStart(){ if (!fxRaf){ fxLast = performance.now(); fxRaf = requestAnimationFrame(fxLoop); } }
+function drawPetal(p){
+  const f = Math.max(.15,Math.abs(Math.cos(p.flip))), s = p.s;
+  cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.scale(1,f);
+  cx.fillStyle = p.c;
+  cx.beginPath(); cx.moveTo(0,-s); cx.bezierCurveTo(s*.9,-s*.6,s*.9,s*.55,0,s); cx.bezierCurveTo(-s*.9,s*.55,-s*.9,-s*.6,0,-s); cx.fill();
+  cx.restore();
+}
+function drawSpark(p,a){
+  const s = p.s*(.4+.6*a);
+  cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = p.c;
+  cx.beginPath(); cx.moveTo(0,-s*1.6); cx.quadraticCurveTo(0,0,s*1.6,0); cx.quadraticCurveTo(0,0,0,s*1.6); cx.quadraticCurveTo(0,0,-s*1.6,0); cx.quadraticCurveTo(0,0,0,-s*1.6); cx.fill();
+  cx.restore();
+}
+function fxLoop(t){
+  const dt = Math.min(.05,(t-fxLast)/1000||.016); fxLast = t;
+  cx.clearRect(0,0,FW,FH);
+  for (let i=parts.length-1;i>=0;i--){
+    const p = parts[i];
+    p.life -= dt; if (p.life <= 0 || p.y > FH+40){ parts.splice(i,1); continue; }
+    p.vy += p.g*dt; p.vx *= (1 - .6*dt); if (p.t==='p') p.vy = Math.min(p.vy,260 + p.s*8);
+    p.x += p.vx*dt; p.y += p.vy*dt; p.rot += p.vr*dt;
+    if (p.t==='p'){ p.flip += p.fs*dt; p.x += Math.sin(p.flip)*22*dt; cx.globalAlpha = Math.min(1,p.life/.6); drawPetal(p); }
+    else { const a = Math.max(0,p.life/p.max); cx.globalAlpha = a; drawSpark(p,a); }
+  }
+  cx.globalAlpha = 1;
+  if (parts.length) fxRaf = requestAnimationFrame(fxLoop); else { fxRaf = 0; cx.clearRect(0,0,FW,FH); }
+}
+
+/* =====================================================================
+   БАНОЧКА
+   ===================================================================== */
+const jar = $('jar'), wrap = $('jarWrap'), zone = $('zone'), items = $('items');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const e = document.createElementNS(NS,tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+/* ---------- «цветочки» и записки ---------- */
+function mkItem(type){
+  const g = el('g',{});
+  if (type === 'note'){
+    el('rect',{x:-15,y:-8,width:30,height:16,rx:3.5,fill:'#fffaf0',stroke:'rgba(144,77,73,.42)','stroke-width':1},g);
+    el('path',{d:'M-15 -4 H15',stroke:'rgba(144,77,73,.12)','stroke-width':.8},g);
+    el('rect',{x:-3.5,y:-8,width:7,height:16,fill:Math.random()<.5?'#d98c96':'#c9a97c'},g);
+    el('circle',{r:1.6,fill:'#fff'},g);
+  } else if (type === 'rose'){
+    el('circle',{r:11,fill:'#b9606f'},g);
+    for (let k=0;k<5;k++){ const a = k*1.2566; el('circle',{cx:Math.cos(a)*5.6,cy:Math.sin(a)*5.6,r:6.2,fill:'#cf808c',stroke:'rgba(120,50,60,.25)','stroke-width':.6},g); }
+    el('circle',{r:6.4,fill:'#d98c96'},g);
+    el('path',{d:'M0 0 C3 -1 4 3 0 4 C-5 4 -5 -4 1 -5 C7 -5 8 3 3 7',stroke:'#a95a66','stroke-width':1.1,fill:'none','stroke-linecap':'round'},g);
+  } else if (type === 'daisy'){
+    for (let k=0;k<9;k++) el('ellipse',{cx:0,cy:-7,rx:2.7,ry:6.6,fill:'#fffdf6',stroke:'rgba(144,77,73,.2)','stroke-width':.6,transform:`rotate(${k*40})`},g);
+    el('circle',{r:3.4,fill:'#e9c25e'},g); el('circle',{r:1.4,cx:-.8,cy:-.8,fill:'#f6dc94'},g);
+  } else if (type === 'gyp'){
+    el('path',{d:'M0 10 L0 0',stroke:'#8d9d79','stroke-width':1},g);
+    for (let k=0;k<7;k++){ const a = -1.57 + (k-3)*.42, l = 8 + (k%2)*3; const x = Math.cos(a)*l, y = Math.sin(a)*l;
+      el('path',{d:`M0 0 L${x} ${y}`,stroke:'#a7b38f','stroke-width':.7},g); el('circle',{cx:x,cy:y,r:2.2,fill:'#fffaf2',stroke:'rgba(120,134,106,.35)','stroke-width':.5},g); }
+  } else if (type === 'lav'){
+    el('path',{d:'M-12 9 L11 -11',stroke:'#7f9a6c','stroke-width':1.5,'stroke-linecap':'round'},g);
+    for (let k=0;k<7;k++){ const t = .25 + k*.1, x = -12 + 23*t, y = 9 - 20*t;
+      el('ellipse',{cx:x+2,cy:y+2,rx:2,ry:3.3,fill:'#a58fc0',transform:`rotate(45 ${x+2} ${y+2})`},g);
+      el('ellipse',{cx:x-2,cy:y-2,rx:2,ry:3.3,fill:'#b7a2d0',transform:`rotate(45 ${x-2} ${y-2})`},g); }
+  } else if (type === 'euc'){
+    el('path',{d:'M0 11 L0 -3',stroke:'#7f9a82','stroke-width':1.2},g);
+    el('ellipse',{cx:-5,cy:-1,rx:6.2,ry:7.8,fill:'#9db79c',stroke:'rgba(70,100,80,.3)','stroke-width':.6,transform:'rotate(-25 -5 -1)'},g);
+    el('ellipse',{cx:5,cy:3,rx:5,ry:6.4,fill:'#86a487',stroke:'rgba(70,100,80,.3)','stroke-width':.6,transform:'rotate(30 5 3)'},g);
+    el('path',{d:'M-8 3 L-2 -6 M4 8 L7 -1',stroke:'rgba(255,255,255,.4)','stroke-width':.7},g);
+  } else {
+    el('path',{d:'M0 -11 C10 -6 10 6 0 11 C-10 6 -10 -6 0 -11Z',fill:['#f6c9cc','#eba3aa','#fbe0dc','#f2bdb7'][Math.floor(Math.random()*4)]},g);
+    el('path',{d:'M0 -8 L0 8',stroke:'rgba(144,77,73,.3)','stroke-width':.8},g);
+  }
+  return g;
+}
+const RAD = {note:11, rose:10, daisy:9.5, gyp:9, lav:9, euc:9, petal:7};
+
+/* цветочные украшения: бантик, крышка, у основания */
+(function decorate(){
+  const put = (parent,type,x,y,r,sc) => { const g = mkItem(type); g.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${sc||1})`; parent.appendChild(g); };
+  const bow = $('bowFlowers');
+  put(bow,'euc',124,114,-60,.9); put(bow,'euc',196,114,60,.9); put(bow,'daisy',132,110,0,.62); put(bow,'daisy',188,111,20,.62); put(bow,'gyp',150,124,-30,.7); put(bow,'gyp',172,124,30,.7);
+  put($('lidFlower'),'daisy',160,38,0,.58);
+  const d = $('decor');
+  put(d,'lav',46,414,70,1.1); put(d,'rose',70,410,0,.85); put(d,'petal',100,418,40,.8); put(d,'petal',112,412,-20,.6);
+  put(d,'daisy',262,410,10,.8); put(d,'euc',284,414,-70,.9); put(d,'petal',236,418,-40,.7); put(d,'gyp',210,416,20,.8); put(d,'petal',160,420,10,.6);
+})();
+
+/* ---------- физика содержимого ---------- */
+const TYPES = ['note','note','note','note','note','note','note','note','note','note','note','rose','rose','rose','rose','rose','daisy','daisy','daisy','daisy','gyp','gyp','gyp','gyp','lav','lav','lav','lav','euc','euc','euc','euc','petal','petal','petal','petal','petal','petal'];
+const itemList = TYPES.sort(()=>Math.random()-.5).map(type=>{
+  const g = mkItem(type); items.appendChild(g);
+  return {g, r:RAD[type], x:rnd(70,250), y:rnd(105,230), vx:0, vy:0, rot:rnd(0,360), vr:0};
+});
+function bounds(y){
+  const ease = t => t*t*(3-2*t);
+  if (y <= 108) return [118,202];
+  if (y <= 170){ const t = ease((y-108)/62); return [118-66*t, 202+66*t]; }
+  if (y <= 335) return [52,268];
+  const t = Math.min(1,(y-335)/45); return [52+40*t*t, 268-40*t*t];
+}
+const FLOOR = 378, CEIL = 98;
+const phys = {raf:0, last:0, awake:0, S:null, k:320/380};
+
+function pose(t){
+  const S = phys.S; if (!S || t <= 0 || t >= S.dur) return {x:0,y:0,th:0};
+  const a = .14, env = t < a ? t/a : Math.pow(1-(t-a)/(S.dur-a), .8), P = S.power, f = 6.6;
+  const w = 2*Math.PI*f*t;
+  return {
+    x: P*env*(26*Math.sin(w) + 9*Math.sin(2*w+1)),
+    y: -P*env*(15*Math.abs(Math.sin(w)) + 3*Math.sin(2.3*w)),
+    th: P*env*(11*Math.sin(w+.6) + 3*Math.sin(2*w))
+  };
+}
+function wakeAll(){ itemList.forEach(i=>{ i.asleep = false; i.rest = 0; i.age = 0; }); }
+function physStep(dt, gx, gy, ex, ey){
+  const list = itemList, n = list.length;
+  for (const it of list){
+    if (it.asleep) continue;                                   /* уснувшие предметы не двигаются — никакого дрожания */
+    it.vx += (gx+ex)*dt; it.vy += (gy+ey)*dt;
+    const sp = Math.abs(it.vx)+Math.abs(it.vy), slow = sp < 40;
+    it.vx *= (1 - (slow ? 7 : .6)*dt); it.vy *= (1 - (slow ? 7 : .6)*dt); it.vr *= (1 - (slow ? 10 : 1.6)*dt);
+    it.x += it.vx*dt; it.y += it.vy*dt; it.rot += it.vr*dt;
+    const [L,R] = bounds(it.y), r = it.r;
+    /* стенки: отскок и случайное вращение — только при настоящем ударе, а не при «лежании» */
+    if (it.x < L+r){ it.x = L+r; if (it.vx < 0){ const v = -it.vx; if (v > 60){ it.vr += it.vy*.6 + rnd(-60,60)*Math.min(1,v/300); it.vx = v*.38; } else it.vx = 0; } }
+    if (it.x > R-r){ it.x = R-r; if (it.vx > 0){ const v = it.vx; if (v > 60){ it.vr -= it.vy*.6 + rnd(-60,60)*Math.min(1,v/300); it.vx = -v*.38; } else it.vx = 0; } }
+    if (it.y > FLOOR-r){ it.y = FLOOR-r; if (it.vy > 0){ const v = it.vy; if (v > 80){ it.vr += it.vx*.8*Math.min(1,v/300); it.vy = -v*.3; it.vx *= .88; } else { it.vy = 0; it.vx *= .85; it.vr *= .8; } } }
+    if (it.y < CEIL+r){ it.y = CEIL+r; if (it.vy < 0) it.vy *= -.3; }
+  }
+  for (let iter=0; iter<3; iter++){                           /* несколько проходов — стопка предметов держится устойчиво */
+    for (let i=0;i<n;i++){ const a = list[i];
+      for (let j=i+1;j<n;j++){ const b = list[j];
+        if (a.asleep && b.asleep) continue;
+        const dx = b.x-a.x, dy = b.y-a.y, min = (a.r+b.r)*.78, d2 = dx*dx+dy*dy;
+        if (d2 >= min*min || d2 < .0001) continue;
+        const d = Math.sqrt(d2), nx = dx/d, ny = dy/d, over = min-d;
+        const vn = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny;             /* >0 — предметы сближаются */
+        if (a.asleep || b.asleep){
+          const mv = a.asleep ? b : a, st = a.asleep ? a : b, sgn = a.asleep ? 1 : -1;   /* спящий — как стенка */
+          if (Math.abs(vn) > 70){ st.asleep = false; st.rest = 0; st.age = 0; }
+          else { const k = over*.6; mv.x += sgn*nx*k; mv.y += sgn*ny*k; const vm = mv.vx*nx*sgn + mv.vy*ny*sgn; if (vm < 0){ mv.vx -= vm*nx*sgn; mv.vy -= vm*ny*sgn; } continue; }
+        }
+        if (Math.abs(ny) > .6){
+          /* почти вертикальный контакт: верхний предмет лежит на нижнем — гасим его падение целиком */
+          const up = a.y < b.y ? a : b, dn = up === a ? b : a, usg = up === a ? 1 : -1;
+          const vu = (up.vx*nx + up.vy*ny)*usg;                 /* скорость верхнего в сторону нижнего */
+          if (vu > 0){ up.vx -= vu*nx*usg; up.vy -= vu*ny*usg; }
+          if (over > .12){ const push = (over-.12)*.6; up.x -= usg*nx*push; up.y -= usg*ny*push; dn.x += usg*nx*push*.3; dn.y += usg*ny*push*.3; }
+          up.vx *= .96;
+        } else {
+          if (over > .12){ const push = (over-.12)*.4; a.x -= nx*push; a.y -= ny*push; b.x += nx*push; b.y += ny*push; }
+          if (vn > 0){ const e = vn > 90 ? .28 : 0, imp = (1+e)*vn*.5; a.vx -= imp*nx; a.vy -= imp*ny; b.vx += imp*nx; b.vy += imp*ny; }
+        }
+      }
+    }
+  }
+}
+function physLoop(t){
+  const dt = Math.min(.033,(t-phys.last)/1000||.016); phys.last = t;
+  let th = 0, ex = 0, ey = 0;
+  if (phys.S){
+    const S = phys.S, tt = (t-S.t0)/1000;
+    if (tt >= S.dur){ phys.S = null; jar.style.transform = ''; jar.classList.remove('phys'); S.res(); }
+    else {
+      const p = pose(tt), e = .006, a = pose(tt-e), b = pose(tt+e);
+      const ax = (b.x-2*p.x+a.x)/(e*e), ay = (b.y-2*p.y+a.y)/(e*e);
+      jar.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.th}deg)`;
+      th = p.th*Math.PI/180;
+      const c = Math.cos(th), s = Math.sin(th), k = phys.k*.3;
+      ex = (c*(-ax) + s*(-ay))*k; ey = (-s*(-ax) + c*(-ay))*k;
+      ex = Math.max(-16000,Math.min(16000,ex)); ey = Math.max(-16000,Math.min(16000,ey));
+    }
+  }
+  const G = 900, gx = G*Math.sin(th), gy = G*Math.cos(th);
+  if (phys.S || Math.abs(ex)+Math.abs(ey) > 120) wakeAll();      /* баночка движется — всё содержимое просыпается */
+  physStep(dt/2,gx,gy,ex,ey); physStep(dt/2,gx,gy,ex,ey);
+  let busy = 0;
+  for (const it of itemList){
+    if (!it.asleep){
+      it.g.style.transform = `translate(${it.x}px,${it.y}px) rotate(${it.rot}deg)`;
+      const sp = Math.abs(it.vx)+Math.abs(it.vy)+Math.abs(it.vr)*.05;
+      if (phys.S) it.age = 0; else it.age = (it.age||0) + 1;
+      if (!phys.S && ((sp < 28 && ++it.rest > 30) || (it.age > 240 && sp < 70))){ it.asleep = true; it.vx = it.vy = it.vr = 0; } else if (sp >= 28) it.rest = 0;   /* запасной выход: «ползущий» предмет засыпает через 4 с */   /* 28: гравитация за кадр даёт ~15 даже у лежащего предмета */
+      if (!it.asleep) busy++;
+    }
+  }
+  if (phys.S || busy) phys.awake = 40; else phys.awake--;
+  if (phys.awake > 0) phys.raf = requestAnimationFrame(physLoop); else phys.raf = 0;
+}
+function wake(){ phys.awake = 40; if (!phys.raf){ phys.last = performance.now(); phys.raf = requestAnimationFrame(physLoop); } }
+wake();   /* при загрузке содержимое «падает» на дно */
+
+/* встряхнуть баночку: движение + физика содержимого */
+function shakeJar(dur, power){
+  return new Promise(res=>{
+    if (reduce){ dur = Math.min(dur,.5); power *= .3; }
+    phys.k = 320 / jar.getBoundingClientRect().width;
+    jar.classList.add('phys');
+    phys.S = {t0:performance.now(), dur, power, res};
+    wakeAll(); wake();
+    /* искры во время тряски */
+    const t0 = performance.now();
+    (function sparkle(){
+      if (performance.now()-t0 > dur*1000) return;
+      const c = jarCenter();
+      for (let i=0;i<Math.ceil(2*power);i++) spark(c.x+rnd(-c.w*.3,c.w*.3), c.y+rnd(-c.h*.25,c.h*.2), rnd(-50,50), rnd(-90,-20), rnd(2,5));
+      fxStart(); setTimeout(sparkle, 70);
+    })();
+  });
+}
+
+function jarCenter(){ const r = jar.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height*.6, w:r.width, h:r.height}; }
+function jarMouth(){ const r = jar.getBoundingClientRect(); return {x:r.left+r.width*.5, y:r.top+r.height*.2}; }
+
+/* наклон за курсором + движение бликов */
+const sheen = $('sheen');
+addEventListener('mousemove', e=>{
+  if (matchMedia('(hover:none)').matches) return;
+  const nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5;
+  wrap.style.transform = `perspective(900px) rotateY(${nx*16}deg) rotateX(${-ny*9}deg)`;
+  sheen.setAttribute('gradientTransform', `translate(${20 + (nx+.5)*210} 0)`);
+});
+
+/* =====================================================================
+   ПОСЛАНИЕ
+   ===================================================================== */
+const card = $('card'), reveal = $('reveal');
+
+function frameSVG(w,h){
+  const m = 10, m2 = 22, cw = w/2, ch = h/2;
+  const corner = `
+    <path d="M14 70 C14 36 36 14 70 14" fill="none"/>
+    <path d="M26 26 C38 8 60 14 54 30 C49 42 34 40 36 30" fill="none"/>
+    <path d="M30 64 C20 58 18 46 25 39 C34 43 36 55 30 64Z" fill="rgba(120,134,106,.28)"/>
+    <path d="M64 30 C58 20 46 18 39 25 C43 34 55 36 64 30Z" fill="rgba(120,134,106,.28)"/>
+    <path d="M14 96 C14 84 18 78 22 72 M96 14 C84 14 78 18 72 22" fill="none"/>
+    <circle cx="14" cy="70" r="2.4" fill="currentColor"/><circle cx="70" cy="14" r="2.4" fill="currentColor"/>
+    <circle cx="22" cy="22" r="3.4" fill="rgba(217,140,150,.55)"/><circle cx="22" cy="22" r="1.4" fill="#f3d98b"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="color:#b08d57">
+    <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79a62"/><stop offset=".5" stop-color="#a86a63"/><stop offset="1" stop-color="#b79a62"/></linearGradient></defs>
+    <g fill="none" stroke="url(#fg)" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="${m}" y="${m}" width="${w-2*m}" height="${h-2*m}" rx="20" stroke-width="1.8"/>
+      <rect x="${m2}" y="${m2}" width="${w-2*m2}" height="${h-2*m2}" rx="12" stroke-width="1" stroke-dasharray="1 5"/>
+      <g stroke-width="1.5">
+        <g>${corner}</g>
+        <g transform="translate(${w} 0) scale(-1 1)">${corner}</g>
+        <g transform="translate(0 ${h}) scale(1 -1)">${corner}</g>
+        <g transform="translate(${w} ${h}) scale(-1 -1)">${corner}</g>
+      </g>
+      <g stroke-width="1.3">
+        <path d="M${cw-46} ${m} H${cw-12} M${cw+12} ${m} H${cw+46}"/>
+        <path d="M${cw} ${m-4} l6 6 -6 6 -6 -6z" fill="#f6edd9"/>
+        <path d="M${cw-46} ${h-m} H${cw-12} M${cw+12} ${h-m} H${cw+46}"/>
+        <path d="M${cw} ${h-m-8} l6 6 -6 6 -6 -6z" fill="#f6edd9"/>
+        <path d="M${m} ${ch-30} V${ch+30} M${w-m} ${ch-30} V${ch+30}"/>
+        <circle cx="${m}" cy="${ch}" r="3" fill="#f6edd9"/><circle cx="${w-m}" cy="${ch}" r="3" fill="#f6edd9"/>
+      </g>
+    </g></svg>`;
+}
+function buildFrame(idx){
+  const f = $('frame'); card.classList.remove('has-img');
+  const drawFallback = () => { f.innerHTML = frameSVG(card.offsetWidth, card.offsetHeight); };
+  if (!FRAME_IMAGES.length) return drawFallback();
+  const img = new Image(); img.alt = '';
+  img.onload = () => { f.innerHTML = ''; f.appendChild(img); card.classList.add('has-img'); };
+  img.onerror = drawFallback;
+  img.src = FRAME_IMAGES[idx % FRAME_IMAGES.length];
+}
+
+function fillCard(prize, h, order, wasSeen){
+  $('rarity').textContent = RARITY[prize.rarity];
+  $('kind').textContent = (prize.icon ? prize.icon + ' ' : '') + prize.kind;
+  $('mTitle').textContent = prize.title;
+  $('mText').textContent = prize.text;
+  const cb = $('codebox');
+  if (prize.code){
+    $('code').textContent = prize.code + '-' + (h % 46656).toString(36).toUpperCase().padStart(3,'0').slice(0,4);
+    cb.hidden = false;
+    const d = new Date(Date.now() + VALID_DAYS*864e5).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    $('valid').textContent = 'Действует до ' + d + ' · заказ ' + order;
+  } else { cb.hidden = true; $('valid').textContent = 'Специально для вас · заказ ' + order; }
+  const seen = $('seen');
+  seen.hidden = !wasSeen; if (wasSeen) seen.textContent = 'Вы уже открывали эту баночку — подарок сохранён за вами.';
+  card.classList.toggle('legend', prize.rarity === 2);
+}
+
+/* =====================================================================
+   ГЛАВНЫЙ СЦЕНАРИЙ
+   ===================================================================== */
+const input = $('order'), hint = $('hint'), goBtn = $('go');
+let busy = false;
+
+function setHint(t, err){ hint.textContent = t; hint.classList.toggle('err', !!err); }
+function badInput(msg){ input.classList.remove('bad'); void input.offsetWidth; input.classList.add('bad'); setHint(msg,true); input.focus(); }
+
+async function flyNote(){
+  const m = jarMouth(), note = document.createElement('div'); note.className = 'note'; document.body.appendChild(note);
+  const cxp = innerWidth/2, cyp = innerHeight/2 - 20, dur = reduce ? 300 : 1500;
+  const pts = [
+    {x:m.x, y:m.y+10, r:0, s:.35},
+    {x:m.x+rnd(-30,30), y:m.y-120, r:260, s:.8},
+    {x:(m.x+cxp)/2+rnd(-90,90), y:Math.min(m.y,cyp)-190, r:560, s:1.2},
+    {x:cxp, y:cyp, r:900, s:1.7}
+  ];
+  const kf = pts.map((p,i)=>({offset:i/(pts.length-1), transform:`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`}));
+  const anim = note.animate(kf,{duration:dur,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'});
+  const t0 = performance.now();
+  (function trail(){
+    if (performance.now()-t0 > dur) return;
+    const r = note.getBoundingClientRect();
+    spark(r.left+r.width/2+rnd(-8,8), r.top+r.height/2+rnd(-8,8), rnd(-40,40), rnd(-10,60), rnd(2,5));
+    if (Math.random()<.4) petal(r.left+r.width/2, r.top+r.height/2, rnd(-60,60), rnd(-20,40), rnd(5,8));
+    fxStart(); requestAnimationFrame(trail);
+  })();
+  await anim.finished;
+  return note;
+}
+
+async function start(){
+  if (busy) return;
+  const order = normalize(input.value);
+  if (!validOrder(order)){ shakeJar(.9,.55); return badInput('Такой код не найден. Он выглядит так: GW-4821-K — его показывают после оформления заказа.'); }
+  busy = true; goBtn.disabled = true; input.disabled = true; setHint('Встряхиваем баночку…');
+  $('tap').style.display = 'none';
+
+  const {prize, h} = pickPrize(order);
+  const store = seenGet(), wasSeen = !!store[order];
+  store[order] = prize.title; seenSet(store);
+
+  /* 1. трясём */
+  zone.classList.add('glow');
+  await shakeJar(2.1, 1);
+
+  /* 2. крышка слетает, вылетают лепестки */
+  jar.classList.add('open');
+  const m = jarMouth();
+  burst(m.x, m.y, {petals:30, sparks:34, power:.9, up:1.4});
+  await wait(reduce ? 100 : 450);
+
+  /* 3. послание вылетает */
+  const note = await flyNote();
+
+  /* 4. раскрываем */
+  fillCard(prize, h, order, wasSeen);
+  reveal.classList.add('show'); reveal.setAttribute('aria-hidden','false');
+  card.classList.remove('in'); $('actions').classList.remove('in');
+  await wait(30);
+  buildFrame(h);
+  card.animate([
+    {clipPath:'inset(49% 6% 49% 6% round 26px)', transform:'scale(.55) rotate(-4deg)', opacity:0},
+    {clipPath:'inset(0 0 0 0 round 26px)', transform:'none', opacity:1}
+  ],{duration:reduce?200:1000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
+  note.remove();
+  const mid = {x: innerWidth/2, y: innerHeight/2 - 20};
+  const big = prize.rarity;
+  burst(mid.x, mid.y, {petals: 50 + big*50, sparks: 40 + big*60, power: 1.1 + big*.3});
+  rain(18 + big*30);
+  if (big === 2){ setTimeout(()=>burst(innerWidth*.25, innerHeight*.4,{petals:30,sparks:50}),350); setTimeout(()=>burst(innerWidth*.75, innerHeight*.4,{petals:30,sparks:50}),600); }
+  setTimeout(()=>{ card.classList.add('in'); $('actions').classList.add('in'); }, reduce?50:500);
+}
+
+function resetAll(){
+  reveal.classList.remove('show'); reveal.setAttribute('aria-hidden','true');
+  jar.classList.remove('open'); zone.classList.remove('glow'); $('tap').style.display = '';
+  input.value = ''; input.disabled = false; goBtn.disabled = false; busy = false;
+  setHint('Код вы получаете после оформления заказа на сайте.');
+  card.getAnimations().forEach(a=>a.cancel());
+  setTimeout(()=>input.focus(), 400);
+}
+
+/* ссылка с экрана «заказ оформлен» подставляет код сама */
+{ const q = new URLSearchParams(location.search).get('order'); if (q) input.value = q; }
+
+$('orderForm').addEventListener('submit', e=>{ e.preventDefault(); start(); });
+input.addEventListener('input', ()=>{ input.classList.remove('bad'); if (!busy) setHint('Код вы получаете после оформления заказа на сайте.'); });
+wrap.addEventListener('click', ()=>{
+  if (busy) return;
+  if (validOrder(normalize(input.value))) return start();
+  shakeJar(1.1,.7);
+  setHint('Баночка проснулась! Теперь введите код заказа — и она откроется ✨', true); input.focus();
+});
+$('again').addEventListener('click', resetAll);
+$('copy').addEventListener('click', async e=>{
+  const t = $('code').textContent;
+  try{ await navigator.clipboard.writeText(t); }catch(_){ const r = document.createRange(); r.selectNode($('code')); getSelection().removeAllRanges(); getSelection().addRange(r); try{document.execCommand('copy')}catch(__){} }
+  e.target.textContent = 'Скопировано ✓'; setTimeout(()=>e.target.textContent='Копировать',1600);
+  const r = e.target.getBoundingClientRect(); burst(r.left+r.width/2, r.top, {petals:6, sparks:14, power:.5});
+});
+addEventListener('resize', ()=>{ if (reveal.classList.contains('show') && !card.classList.contains('has-img')) $('frame').innerHTML = frameSVG(card.offsetWidth, card.offsetHeight); });
+</script>
+</body>
+</html>

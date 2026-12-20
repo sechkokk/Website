@@ -1,0 +1,305 @@
+/* ===== EXTRA: стеклянные 3D-карточки, каталог ===== */
+:root{
+  --olive:#5D593C; --sage:#78866a; --sage-dark:#59694d;
+  --rose:#904d49; --blush:#D29E9E; --cream:#faf7f2; --ink:#3b3a2c;
+}
+
+/* ---- сетка карточек ---- */
+.glass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;max-width:1200px;margin:0 auto;padding:0 20px;perspective:1400px}
+.glass-card{
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;
+  position:relative;display:block;text-decoration:none;color:var(--ink);
+  border-radius:30px;padding:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 34px 60px -24px rgba(93,89,60,.45),0 10px 24px -12px rgba(144,77,73,.25),
+             inset 0 1px 0 rgba(255,255,255,.95),inset 0 -24px 40px rgba(255,255,255,.18);
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .25s ease,box-shadow .35s ease;
+  will-change:transform;
+}
+.glass-card:hover{box-shadow:0 50px 80px -26px rgba(93,89,60,.55),0 14px 30px -12px rgba(144,77,73,.3),inset 0 1px 0 #fff,inset 0 -24px 40px rgba(255,255,255,.22)}
+.glass-card::after{ /* блик, идущий за курсором */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 55%);
+  opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;
+}
+.glass-card:hover::after{opacity:1}
+.glass-img{position:relative;height:300px;border-radius:22px;overflow:hidden;transform:translateZ(38px);
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,#ead7d2,#cfd6c0)}
+.glass-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.glass-card:hover .glass-img img{transform:scale(1.07)}
+.glass-body{padding:22px 14px 12px;transform:translateZ(26px)}
+.glass-num{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:3px;color:var(--rose)}
+.glass-body h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--olive);margin:8px 0 10px;line-height:1.1}
+.glass-body p{font-family:'Montserrat',sans-serif;font-size:13.5px;line-height:1.7;color:#6b6a58;font-weight:400}
+.glass-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;color:var(--sage-dark);
+  padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(120,134,106,.35);transition:.3s}
+.glass-card:hover .glass-link{background:var(--sage);color:#fff;gap:14px}
+
+/* ---- фон 4-й секции (чтобы стекло было видно) ---- */
+.glass-section{position:relative;overflow:hidden;padding:110px 0 120px;
+  background:linear-gradient(180deg,#faf7f2 0%,#f3ece6 100%)}
+.glass-section::before,.glass-section::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;opacity:.75}
+.glass-section::before{width:520px;height:520px;left:-120px;top:60px;background:#e9c2c0}
+.glass-section::after{width:560px;height:560px;right:-140px;bottom:-60px;background:#cfd9bd}
+.glass-section .blob3{position:absolute;width:380px;height:380px;left:42%;top:30%;border-radius:50%;filter:blur(80px);background:#f1dfb8;opacity:.6;z-index:0}
+.glass-section .flowers-container{position:relative;z-index:1}
+
+/* ================= КАТАЛОГ ================= */
+.cat-body{margin:0;background:var(--cream);font-family:'Montserrat',sans-serif;color:var(--ink);min-height:100vh;position:relative;overflow-x:hidden}
+.cat-body::before,.cat-body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.6;pointer-events:none}
+.cat-body::before{width:560px;height:560px;left:-160px;top:-100px;background:#ecc9c6}
+.cat-body::after{width:600px;height:600px;right:-180px;bottom:-140px;background:#d3dcc1}
+.cat-wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:30px 24px 90px}
+.cat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}
+.cat-logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:4px;color:var(--olive);text-transform:uppercase}
+.back-link{font-size:13px;color:var(--sage-dark);text-decoration:none;padding:10px 20px;border-radius:999px;
+  background:rgba(255,255,255,.6);border:1px solid rgba(120,134,106,.35);backdrop-filter:blur(10px);transition:.3s}
+.back-link:hover{background:var(--sage);color:#fff}
+.cat-head{text-align:center;margin-bottom:38px}
+.cat-label{font-size:12px;letter-spacing:5px;color:var(--rose);margin-bottom:14px}
+.cat-head h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,6vw,66px);color:var(--olive);margin:0 0 12px}
+.cat-head p{color:#7a7966;font-size:15px;margin:0}
+.cat-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.cat-tabs a{font-size:13px;text-decoration:none;color:var(--olive);padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(10px);transition:.3s}
+.cat-tabs a:hover,.cat-tabs a.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.cat-sort{display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:44px;font-size:13px;color:#7a7966}
+.cat-sort button{font-family:inherit;font-size:13px;cursor:pointer;color:var(--olive);padding:7px 16px;border-radius:999px;border:1px solid rgba(120,134,106,.35);background:transparent;transition:.3s}
+.cat-sort button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;perspective:1600px;align-items:start}
+.cat-grid {
+    align-items: start;
+}
+
+.cat-grid .glass-card {
+    height: 490px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cat-grid .glass-img {
+    height: 230px;
+    flex-shrink: 0;
+}
+
+.cat-grid .glass-body {
+    display: flex;
+    flex-direction: column;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(12deg)}to{opacity:1}}
+.cat-grid .glass-img{height:270px;border-radius:18px}
+.badge{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--rose);backdrop-filter:blur(6px)}
+.cat-grid .glass-body{padding:18px 10px 8px}
+.cat-grid .glass-body h3{font-size:25px;margin:0 0 6px}
+.cat-grid .glass-body p{font-size:12.5px;margin:0}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--rose)}
+.btn-compose{font-family:inherit;font-size:12px;cursor:pointer;color:var(--sage-dark);background:rgba(255,255,255,.6);border:1px solid rgba(120,134,106,.4);
+  padding:8px 14px;border-radius:999px;transition:.3s}
+.btn-compose:hover,.glass-card.open .btn-compose{background:var(--sage);color:#fff}
+.btn-compose span{display:inline-block;transition:transform .3s}
+.glass-card.open .btn-compose span{transform:rotate(180deg)}
+.compose{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.glass-card.open .compose{grid-template-rows:1fr}
+.compose-inner{overflow:hidden}
+.compose ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px dashed rgba(120,134,106,.5)}
+.compose li{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:#5f5e4c}
+.compose li b{font-weight:500;color:var(--olive)}
+.order-btn{display:block;text-align:center;margin-top:14px;text-decoration:none;font-size:13px;color:#fff;background:var(--sage);padding:11px;border-radius:12px;transition:.3s}
+.order-btn:hover{background:var(--sage-dark)}
+
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.glass-grid{grid-template-columns:1fr;max-width:460px}.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.cat-top{flex-direction:column;gap:16px}}
+@media(hover:none){.glass-card{transform:none!important}}
+
+/* ===== Перекрываем жёсткую высоту 100vh из style.css, чтобы высокие стеклянные карточки не обрезались ===== */
+.flowers-section{height:auto!important;min-height:100vh;padding-top:90px;padding-bottom:100px}
+.flowers-section.glass-section{display:flex;align-items:center}
+.flowers-section .glass-grid{width:100%}
+
+
+/* ===== ОФОРМЛЕНИЕ ЗАКАЗА GARDEN WONDERS ===== */
+.order-btn{width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:500}
+.gw-cart-fab{position:fixed;right:26px;bottom:26px;z-index:1200;display:flex;align-items:center;gap:12px;padding:14px 20px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(93,89,60,.94);color:#fff;font:500 13px 'Montserrat',sans-serif;box-shadow:0 14px 36px -12px rgba(60,47,47,.55);cursor:pointer;backdrop-filter:blur(12px);transition:.25s}
+.gw-cart-fab:hover{transform:translateY(-3px);background:#59694d}
+.gw-cart-fab b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:50%;background:#D29E9E;color:#fff;font-size:11px}
+.gw-cart-fab:not(.has-items){opacity:.9}
+.gw-modal{position:fixed;inset:0;z-index:1300;display:none;align-items:center;justify-content:center;padding:20px}
+.gw-modal.is-open{display:flex}
+.gw-modal-backdrop{position:absolute;inset:0;background:rgba(39,34,29,.55);backdrop-filter:blur(5px)}
+.gw-modal-panel{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;padding:34px;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:linear-gradient(145deg,#fffdf9,#f7eee8);box-shadow:0 30px 90px rgba(34,27,23,.28);color:#3b3a2c}
+.gw-modal-close{position:absolute;right:18px;top:14px;width:38px;height:38px;border:1px solid rgba(93,89,60,.16);border-radius:50%;background:#fff;color:#5D593C;font-size:25px;cursor:pointer}
+.gw-modal-kicker{margin:0 0 7px;color:#904d49;font-size:10px;letter-spacing:3px}
+.gw-modal-panel h2{margin:0 0 20px;color:#5D593C;font:600 38px 'Cormorant Garamond',serif}
+.gw-cart-items{display:grid;gap:10px}
+.gw-cart-empty{padding:20px;border-radius:14px;background:rgba(255,255,255,.7);color:#777565;font-size:13px;line-height:1.7}
+.gw-cart-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 14px;border:1px solid rgba(120,134,106,.17);border-radius:14px;background:rgba(255,255,255,.68)}
+.gw-cart-product{display:grid;gap:4px}.gw-cart-product strong{font:600 20px 'Cormorant Garamond',serif;color:#5D593C}.gw-cart-product span{font-size:11px;color:#898674}
+.gw-cart-controls{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.gw-cart-controls button{width:28px;height:28px;border:1px solid rgba(120,134,106,.3);border-radius:50%;background:#fff;color:#59694d;cursor:pointer;font-size:17px}
+.gw-cart-controls b{min-width:14px;text-align:center;font-size:12px}
+.gw-cart-controls .gw-remove{margin-left:4px;border-color:rgba(144,77,73,.2);color:#904d49}
+.gw-cart-total{display:flex;justify-content:space-between;margin:18px 0 24px;padding:16px 2px;border-top:1px solid rgba(144,77,73,.2);border-bottom:1px solid rgba(144,77,73,.2);color:#5D593C;font-size:13px}
+.gw-cart-total strong{font:600 25px 'Cormorant Garamond',serif;color:#904d49}
+.gw-order-form{display:grid;gap:13px}
+.gw-order-form h3,.gw-order-success h3{margin:0 0 4px;color:#5D593C;font:600 27px 'Cormorant Garamond',serif}
+.gw-order-form label{display:grid;gap:7px;color:#5D593C;font-size:11px;font-weight:500}
+.gw-order-form input,.gw-order-form select,.gw-order-form textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid rgba(120,134,106,.28);border-radius:11px;background:rgba(255,255,255,.82);color:#3b3a2c;font:400 12px 'Montserrat',sans-serif;outline:none}
+.gw-order-form input:focus,.gw-order-form select:focus,.gw-order-form textarea:focus{border-color:#b87975;box-shadow:0 0 0 3px rgba(210,158,158,.16)}
+.gw-order-form textarea{resize:vertical}
+.gw-order-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gw-order-form .gw-consent{display:flex;align-items:flex-start;gap:9px;color:#777565;font-size:10px;line-height:1.6;font-weight:400}
+.gw-consent input{width:15px;height:15px;min-height:15px;margin:1px 0 0;accent-color:#904d49;flex:0 0 auto}
+.gw-submit,.gw-copy-code{display:flex;justify-content:center;align-items:center;gap:16px;width:100%;min-height:49px;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#a85d58,#824743);color:#fff;font:500 12px 'Montserrat',sans-serif;cursor:pointer;box-shadow:0 12px 24px -12px rgba(130,71,67,.6)}
+.gw-submit:disabled{opacity:.65;cursor:wait}
+.gw-order-hint{margin:0;color:#898674;font-size:10px;line-height:1.6;text-align:center}
+.gw-order-error{margin:0;color:#a33d38;font-size:12px;line-height:1.5}
+.gw-order-success{text-align:center;padding:22px 4px 4px}
+.gw-order-success[hidden]{display:none}
+.gw-success-flower{margin-bottom:10px;color:#b87975;font-size:36px}
+.gw-order-success p{margin:8px auto 20px;max-width:360px;color:#777565;font-size:12px;line-height:1.8}
+.gw-code-box{display:grid;gap:7px;margin:0 auto 14px;padding:18px;border:1px dashed rgba(144,77,73,.45);border-radius:16px;background:rgba(255,255,255,.72)}
+.gw-code-box span{color:#898674;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.gw-code-box strong{color:#904d49;font:600 30px 'Cormorant Garamond',serif;letter-spacing:3px}
+.gw-copy-code{margin-bottom:10px;background:#78866a}
+body.gw-modal-open{overflow:hidden}
+@media(max-width:560px){
+  .gw-cart-fab{right:14px;bottom:14px}
+  .gw-modal{padding:8px}
+  .gw-modal-panel{padding:28px 18px 22px;border-radius:22px;max-height:96vh}
+  .gw-modal-panel h2{font-size:33px}
+  .gw-cart-row{align-items:flex-start;flex-direction:column}
+  .gw-cart-controls{align-self:flex-end}
+  .gw-order-two{grid-template-columns:1fr}
+}
+
+/* Кнопка добавления букета в корзину — всегда видна в карточке */
+.gw-add-button{width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:500;margin:14px 0 2px;display:flex;align-items:center;justify-content:center;gap:9px}
+.gw-add-button span{font-size:17px;line-height:1}
+.gw-add-button:active{transform:scale(.98)}
+/* ===== БАНОЧКА ПОЖЕЛАНИЙ ===== */
+
+.jar-promo-section {
+    padding: 65px 5%;
+    background: #faf7f2;
+}
+
+.jar-promo {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 55px 65px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #eee1df, #f5e9dc, #e5e9dc);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 25px 55px rgba(93,89,60,.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.jar-promo-content {
+    max-width: 650px;
+}
+
+.jar-promo-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #904d49;
+}
+
+.jar-promo h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 55px);
+    color: #5D593C;
+    margin: 15px 0;
+}
+
+.jar-promo h2 em {
+    color: #904d49;
+    font-weight: 500;
+}
+
+.jar-promo p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #716e5d;
+    max-width: 540px;
+    margin-bottom: 25px;
+}
+
+.jar-promo-btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 30px;
+    background: #78866a;
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.jar-promo-btn:hover {
+    background: #59694d;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.jar-promo-note {
+    display: block;
+    margin-top: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #948478;
+}
+
+.jar-promo-decoration {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.4);
+    border: 1px solid rgba(255,255,255,.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #a87575;
+    font-size: 30px;
+    animation: jarPromoFloat 4s ease-in-out infinite;
+}
+
+.jar-promo-heart {
+    font-size: 55px;
+}
+
+@keyframes jarPromoFloat {
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@media (max-width: 650px) {
+    .jar-promo {
+        padding: 35px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .jar-promo-decoration {
+        width: 135px;
+        height: 135px;
+        align-self: center;
+    }
+}
